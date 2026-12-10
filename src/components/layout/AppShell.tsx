@@ -1,6 +1,7 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
 import { cn } from '../../lib/cn'
 import { OfflineBanner } from './OfflineBanner'
+import { UpdateBanner } from './UpdateBanner'
 import { Sidebar } from './Sidebar'
 import { TabBar } from './TabBar'
 
@@ -8,9 +9,7 @@ import { TabBar } from './TabBar'
 const hasOwnBottomBar = (p: string) =>
   p.startsWith('/spots/') || p === '/planches/nouvelle'
 
-export function AppShell() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
-
+function Shell({ pathname }: { pathname: string }) {
   // Onboarding : pas de navigation.
   if (pathname === '/bienvenue') {
     return (
@@ -44,5 +43,16 @@ export function AppShell() {
       </main>
       {tabs && <TabBar pathname={pathname} />}
     </div>
+  )
+}
+
+export function AppShell() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  return (
+    <>
+      <Shell pathname={pathname} />
+      {/* Toujours monté : l'état de mise à jour survit à la navigation, l'affichage est différé. */}
+      <UpdateBanner pathname={pathname} />
+    </>
   )
 }
