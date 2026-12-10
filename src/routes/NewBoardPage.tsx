@@ -1,44 +1,15 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent } from 'react'
 import { PageContainer } from '../components/layout/PageContainer'
 import { BoardShape } from '../components/ui/BoardShape'
 import { BackIcon } from '../components/ui/icons'
+import { Field, inputClass } from '../components/ui/Field'
 import { Button, Card } from '../components/ui/primitives'
 import { cn } from '../lib/cn'
 import { boardTypeLabel, boardTypes } from '../lib/labels'
 import type { BoardType } from '../types'
 
 const fins = ['Single', 'Twin', '2+1', 'Thruster', 'Quad']
-
-const inputClass =
-  'h-[52px] w-full rounded-xl border-[1.5px] border-edge bg-white px-3 text-lg font-extrabold outline-none focus:border-sea'
-
-function Field({
-  label,
-  unit,
-  children,
-}: {
-  label: string
-  unit?: string
-  children: (id: string) => ReactNode
-}) {
-  const id = useId()
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-xs font-bold text-slate">
-        {label}
-      </label>
-      <div className="relative">
-        {children(id)}
-        {unit && (
-          <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[13px] text-slate">
-            {unit}
-          </span>
-        )}
-      </div>
-    </div>
-  )
-}
 
 /** Formulaire d'ajout. Non branché : valider revient simplement à la liste. */
 export default function NewBoardPage() {
