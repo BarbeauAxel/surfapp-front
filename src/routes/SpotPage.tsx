@@ -1,3 +1,51 @@
+import { getRouteApi, Link } from '@tanstack/react-router'
+import { useSpot } from '../api/hooks'
+import { NotFoundError } from '../api/simulate'
+import { PageContainer } from '../components/layout/PageContainer'
+import { SpotHeader } from '../components/spot/SpotHeader'
+import { buttonClass, Skeleton } from '../components/ui/primitives'
+
+const route = getRouteApi('/spots/$spotId')
+
+function SpotSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Chargement du spot">
+      <div className="bg-ink px-5 pt-[calc(env(safe-area-inset-top)+20px)] pb-5 lg:pt-8">
+        <PageContainer className="flex flex-col gap-4 px-0 lg:px-8">
+          <Skeleton className="size-11 bg-ink-2" />
+          <Skeleton className="h-10 w-48 bg-ink-2" />
+          <Skeleton className="h-28 bg-ink-2" />
+        </PageContainer>
+      </div>
+      <PageContainer className="grid grid-cols-2 gap-2 py-4">
+        {Array.from({ length: 4 }, (_, i) => (
+          <Skeleton key={i} className="h-24 bg-white" />
+        ))}
+      </PageContainer>
+    </div>
+  )
+}
+
 export default function SpotPage() {
-  return <h1 className="p-5 text-2xl font-extrabold">Fiche spot</h1>
+  const { spotId } = route.useParams()
+  const { data: spot, error } = useSpot(spotId)
+
+  if (error instanceof NotFoundError) {
+    return (
+      <PageContainer className="flex min-h-[70dvh] flex-col items-center justify-center gap-4 py-16 text-center">
+        <h1 className="text-2xl font-extrabold">Spot introuvable</h1>
+        <p className="max-w-sm text-slate">Ce spot n’existe pas ou n’est plus suivi.</p>
+        <Link to="/" className={buttonClass('primary', 'lg')}>
+          Retour aux spots
+        </Link>
+      </PageContainer>
+    )
+  }
+  if (!spot) return <SpotSkeleton />
+
+  return (
+    <>
+      <SpotHeader spot={spot} />
+    </>
+  )
 }

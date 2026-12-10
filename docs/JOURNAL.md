@@ -25,3 +25,4 @@ _(aucun pour l'instant)_
 - `6f70b49` feat(router): routes lazy, coque responsive et transitions
 - `bdc30a5` feat(spots): en-tête et carte meilleur choix
 - `0e1770a` feat(spots): liste des spots et filtres
+- `30eda07` feat(spots): mise en page PC en deux colonnes alignées

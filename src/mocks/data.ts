@@ -287,7 +287,7 @@ export function getSpot(id: string): SpotDetail | undefined {
     windSpeed: 12,
     windDirection: 'Est',
     windDegrees: 90,
-    waterTemp: 13,
+    waterTemp: 15,
     wetsuit: 'Combi 4/3 mm',
     waveSizeLabel: 'Taille épaule à tête',
     forecast: sampleForecast,
@@ -298,6 +298,8 @@ export function getSpot(id: string): SpotDetail | undefined {
       highHeight: 5.4,
       coefficient: 78,
       idealWindow: 'mi-marée montante',
+      idealStart: '10:00',
+      idealEnd: '13:00',
     },
     bestBoard: boardRanking[0],
   }

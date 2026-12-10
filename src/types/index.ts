@@ -46,7 +46,11 @@ export interface TideInfo {
   highTime: string
   highHeight: number
   coefficient: number
+  /** ex. « mi-marée montante » */
   idealWindow: string
+  /** Fenêtre idéale, au format HH:mm (calculée côté serveur) */
+  idealStart: string
+  idealEnd: string
 }
 
 export interface SpotDetail extends SpotSummary {
