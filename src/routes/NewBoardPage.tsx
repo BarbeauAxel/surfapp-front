@@ -112,6 +112,10 @@ export default function NewBoardPage() {
               </select>
             )}
           </Field>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-bold">
+            <input type="checkbox" name="isMain" className="size-6 shrink-0 accent-sea" />
+            Définir comme planche principale
+          </label>
         </Card>
       </PageContainer>
 

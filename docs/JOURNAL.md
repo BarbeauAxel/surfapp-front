@@ -110,3 +110,4 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `7f66c2c` feat(spots): zone de l'utilisateur, recherche, tri et liste groupée par région
 - `8b9d5f0` feat(ui): WheelPicker, sélecteur à roue vertical avec scroll-snap
 - `4abba71` feat(onboarding): roues de défilement, étape de zone et « Ta planche »
+- `a8141cc` feat(profil): édition des mesures par roue et de la zone habituelle
