@@ -1,4 +1,4 @@
-﻿# CLAUDE.md
+# CLAUDE.md
 
 ## Produit
 
@@ -35,3 +35,7 @@ scripts/         scripts utilitaires (icônes PWA)
 - Les composants ne lisent jamais `src/mocks` directement : uniquement via des hooks de `src/api` (`queryFn` renvoyant les mocks après un court délai simulé).
 - Aucun calcul de score ou de recommandation dans le front.
 - Qualité (détails dans SPEC §5) : animer seulement `transform`/`opacity`, respecter `prefers-reduced-motion`, zones tactiles ≥ 44 px, inputs ≥ 16 px, contraste ≥ 4.5:1, couleur du score toujours accompagnée d'un libellé, nombres au format français.
+
+## À faire
+
+- Tester la mise à jour du service worker en conditions réelles : `npm run build` puis `npm run preview`, ouvrir l'app, modifier un texte, rebuild, et vérifier que l'app se met à jour sans vider le cache manuellement.
