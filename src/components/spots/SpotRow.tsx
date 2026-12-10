@@ -1,13 +1,20 @@
 import { Link } from '@tanstack/react-router'
-import { waveRange } from '../../lib/format'
-import { qualityLabel, windLabel } from '../../lib/labels'
-import { StarFilledIcon } from '../ui/icons'
-import { qualityStyles } from '../ui/quality'
-import { ScoreTile } from '../ui/primitives'
 import { cn } from '../../lib/cn'
+import { kmLabel, waveRange } from '../../lib/format'
+import { qualityLabel, windLabel } from '../../lib/labels'
 import type { SpotSummary } from '../../types'
+import { StarFilledIcon } from '../ui/icons'
+import { ScoreTile } from '../ui/primitives'
+import { qualityStyles } from '../ui/quality'
 
-export function SpotRow({ spot }: { spot: SpotSummary }) {
+/** `regionName` n'est fourni que si la région ne ressort pas déjà du contexte (liste à plat, toute la France). */
+export function SpotRow({
+  spot,
+  regionName,
+}: {
+  spot: SpotSummary
+  regionName?: string
+}) {
   return (
     <Link
       to="/spots/$spotId"
@@ -28,7 +35,11 @@ export function SpotRow({ spot }: { spot: SpotSummary }) {
           )}
         </span>
         <span className="text-xs text-slate">
-          {spot.town} · {waveRange(spot.waveMin, spot.waveMax)} · {windLabel[spot.wind]}
+          {spot.town} · {kmLabel(spot.distanceKm)}
+        </span>
+        <span className="text-xs text-slate">
+          {waveRange(spot.waveMin, spot.waveMax)} · {windLabel[spot.wind]}
+          {regionName && ` · ${regionName}`}
         </span>
         {spot.aboveLevel && (
           <span className="text-xs font-bold text-q-faible-fg">
