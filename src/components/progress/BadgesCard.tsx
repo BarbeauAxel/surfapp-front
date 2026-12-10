@@ -22,7 +22,7 @@ export function BadgesCard({ badges }: { badges: Badge[] }) {
                 'flex size-14 items-center justify-center rounded-2xl text-base font-extrabold',
                 b.unlocked
                   ? 'bg-sea-soft text-q-tres-bon-fg ring-2 ring-sea/30'
-                  : 'border-2 border-dashed border-[#C3CED9] text-slate',
+                  : 'border-2 border-dashed border-control text-slate',
               )}
             >
               {b.short}

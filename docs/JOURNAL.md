@@ -40,3 +40,4 @@ _(aucun pour l'instant)_
 - `95d15d0` feat(profil): écran profil
 - `c855e11` feat(onboarding): parcours en 4 étapes avec redirection au premier lancement
 - `f662895` feat(pwa): invite d'installation (Android, PC et iOS)
+- `a9e6450` perf: préchargement des onglets principaux au repos

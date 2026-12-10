@@ -7,7 +7,7 @@ const weekStyle: Record<WeekState, { box: string; label: string }> = {
   done: { box: 'bg-sun text-[#3D2300]', label: 'session faite' },
   frozen: { box: 'bg-q-tres-bon-bg text-q-tres-bon-fg', label: 'série gelée' },
   pending: {
-    box: 'border-2 border-dashed border-[#C3CED9] text-slate',
+    box: 'border-2 border-dashed border-control text-slate',
     label: 'en attente',
   },
 }

@@ -37,7 +37,7 @@ export function QuestsCard({ progress }: { progress: Progress }) {
                   aria-hidden="true"
                   className={cn(
                     'flex size-6 shrink-0 items-center justify-center rounded-[7px] border-2 text-white transition-[background-color,border-color]',
-                    done ? 'border-q-bon-bar bg-q-bon-bar' : 'border-[#C3CED9]',
+                    done ? 'border-q-bon-bar bg-q-bon-bar' : 'border-control',
                   )}
                 >
                   {done && <CheckIcon size={14} className="animate-sheet-in" />}

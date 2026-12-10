@@ -15,6 +15,8 @@
   --color-sea: #1667c4;
   --color-sea-soft: #e3eefa;
   --color-sky: #8ec5ff;
+  /* Bordure des cases et radios non cochées : ≥ 3:1 sur blanc (WCAG 1.4.11) */
+  --color-control: #7f91a4;
   --color-mint: #5fd39b;
   --color-sun: #ffb547;
 
@@ -79,6 +81,16 @@
 
   body {
     min-height: 100dvh;
+  }
+
+  /* Focus visible partout ; plus clair sur fond bleu nuit */
+  :focus-visible {
+    outline: 2px solid var(--color-sea);
+    outline-offset: 2px;
+  }
+  .bg-ink :focus-visible,
+  .bg-ink-2 :focus-visible {
+    outline-color: var(--color-sky);
   }
 
   /* Pas de zoom iOS sur les champs */

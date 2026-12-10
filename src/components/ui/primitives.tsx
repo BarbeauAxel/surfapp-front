@@ -167,15 +167,14 @@ export function SegmentedControl<T extends string>({
   className?: string
 }) {
   return (
-    <div role="tablist" aria-label={label} className={cn('flex gap-1.5', className)}>
+    <div role="group" aria-label={label} className={cn('flex gap-1.5', className)}>
       {options.map((o) => {
         const on = o.value === value
         return (
           <button
             key={o.value}
             type="button"
-            role="tab"
-            aria-selected={on}
+            aria-pressed={on}
             onClick={() => onChange(o.value)}
             className={cn(
               'relative h-9 flex-1 rounded-[10px] text-[13px] font-extrabold transition-colors duration-150 before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]',

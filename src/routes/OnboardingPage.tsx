@@ -245,7 +245,7 @@ export default function OnboardingPage() {
                           'size-5 shrink-0 rounded-full bg-white',
                           level === l.value
                             ? 'border-[6px] border-sea'
-                            : 'border-2 border-[#C3CED9]',
+                            : 'border-2 border-control',
                         )}
                       />
                     </ChoiceCard>
