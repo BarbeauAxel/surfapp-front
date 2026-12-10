@@ -22,3 +22,4 @@ _(aucun pour l'instant)_
 - `8de3b93` feat(mocks): données fictives des spots, planches et progression
 - `617fb1b` feat(api): hooks de données simulées avec TanStack Query
 - `379dc74` feat(ui): primitives, icônes et utilitaires de format
+- `6f70b49` feat(router): routes lazy, coque responsive et transitions

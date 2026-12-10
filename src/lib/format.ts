@@ -36,3 +36,11 @@ export function longDate(d: Date = new Date()) {
   const s = dateFmt.format(d)
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
+
+/** « Nord-Est » → « NE », « Ouest » → « O » */
+export function cardinalShort(direction: string) {
+  return direction
+    .split(/[-\s]/)
+    .map((w) => w.charAt(0).toUpperCase())
+    .join('')
+}
