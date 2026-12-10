@@ -36,3 +36,4 @@ _(aucun pour l'instant)_
 - `5a5eeea` feat(planches): quiver et conseil de location
 - `2b68e77` feat(planches): formulaire d'ajout (non branché)
 - `4b0302f` feat(progression): niveau, XP et série hebdomadaire
+- `255dd2d` feat(progression): quêtes, leçon du jour et badges
