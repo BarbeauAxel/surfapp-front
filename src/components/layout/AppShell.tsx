@@ -1,5 +1,6 @@
 import { Outlet, useRouterState } from '@tanstack/react-router'
 import { cn } from '../../lib/cn'
+import { OfflineBanner } from './OfflineBanner'
 import { Sidebar } from './Sidebar'
 import { TabBar } from './TabBar'
 
@@ -38,6 +39,7 @@ export function AppShell() {
           tabs && 'pb-[calc(68px+env(safe-area-inset-bottom))] lg:pb-0',
         )}
       >
+        <OfflineBanner />
         <Outlet />
       </main>
       {tabs && <TabBar pathname={pathname} />}

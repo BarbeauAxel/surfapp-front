@@ -55,6 +55,19 @@ export function SpotList() {
             <Skeleton key={i} className="h-[68px] rounded-[14px] bg-white" />
           ))}
         </div>
+      ) : visible.length === 0 ? (
+        <div className="flex flex-col items-center gap-1 rounded-2xl border border-dashed border-edge px-6 py-10 text-center">
+          <p className="text-[15px] font-extrabold">
+            {filter === 'favorites'
+              ? 'Aucun favori pour l’instant'
+              : 'Aucun spot ne correspond'}
+          </p>
+          <p className="max-w-xs text-[13px] text-slate">
+            {filter === 'favorites'
+              ? 'Touche l’étoile sur la fiche d’un spot pour le retrouver ici.'
+              : 'Essaie un autre filtre.'}
+          </p>
+        </div>
       ) : (
         <ul className="grid gap-2 pb-6 lg:grid-cols-2">
           {visible.map((s) => (

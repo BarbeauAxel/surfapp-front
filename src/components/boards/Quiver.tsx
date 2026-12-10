@@ -50,6 +50,10 @@ export function Quiver() {
         Array.from({ length: 3 }, (_, i) => (
           <Skeleton key={i} className="h-[104px] rounded-2xl bg-white" />
         ))
+      ) : boards.length === 0 ? (
+        <p className="rounded-2xl border border-dashed border-edge px-5 py-8 text-center text-[13px] text-slate">
+          Ton quiver est vide. Ajoute ta première planche pour obtenir un classement.
+        </p>
       ) : (
         <ul className="flex flex-col gap-2">
           {boards.map((b) => (

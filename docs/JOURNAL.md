@@ -42,3 +42,4 @@ _(aucun pour l'instant)_
 - `f662895` feat(pwa): invite d'installation (Android, PC et iOS)
 - `a9e6450` perf: préchargement des onglets principaux au repos
 - `9a31fad` fix(a11y): focus visible, contraste des cases et boutons à bascule
+- `56b0890` chore: audit Lighthouse mobile, robots.txt et police non bloquante
