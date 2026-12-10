@@ -28,3 +28,4 @@ _(aucun pour l'instant)_
 - `30eda07` feat(spots): mise en page PC en deux colonnes alignées
 - `31d9c90` feat(spot): en-tête, score et explication
 - `cd6442c` feat(spot): tuiles de conditions
+- `0a3cdde` feat(spot): graphique des prévisions par jour

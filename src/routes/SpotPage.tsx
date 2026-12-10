@@ -4,6 +4,7 @@ import { NotFoundError } from '../api/simulate'
 import { PageContainer } from '../components/layout/PageContainer'
 import { ConditionTiles } from '../components/spot/ConditionTiles'
 import { ForecastChart } from '../components/spot/ForecastChart'
+import { TideChart } from '../components/spot/TideChart'
 import { SpotHeader } from '../components/spot/SpotHeader'
 import { buttonClass, Skeleton } from '../components/ui/primitives'
 
@@ -51,6 +52,7 @@ export default function SpotPage() {
       <PageContainer className="flex flex-col gap-4 py-4 pb-28 lg:pb-8">
         <ConditionTiles spot={spot} />
         <ForecastChart forecast={spot.forecast} />
+        <TideChart tide={spot.tide} />
       </PageContainer>
     </>
   )
