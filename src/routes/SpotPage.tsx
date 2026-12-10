@@ -6,7 +6,7 @@ import { PageContainer } from '../components/layout/PageContainer'
 import { BestBoardCard } from '../components/spot/BestBoardCard'
 import { ConditionTiles } from '../components/spot/ConditionTiles'
 import { ForecastChart } from '../components/spot/ForecastChart'
-import { SessionBar } from '../components/spot/SessionAction'
+import { SessionBar, SessionButton } from '../components/spot/SessionAction'
 import { SpotHeader } from '../components/spot/SpotHeader'
 import { TideChart } from '../components/spot/TideChart'
 import { buttonClass, Skeleton } from '../components/ui/primitives'
@@ -53,11 +53,20 @@ export default function SpotPage() {
   return (
     <>
       <SpotHeader spot={spot} />
-      <PageContainer className="flex flex-col gap-4 py-4 pb-32 lg:pb-8">
-        <ConditionTiles spot={spot} />
-        <ForecastChart forecast={spot.forecast} />
-        <TideChart tide={spot.tide} />
-        <BestBoardCard board={spot.bestBoard} />
+      <PageContainer className="flex flex-col gap-4 py-4 pb-32 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5 lg:py-6 lg:pb-10">
+        {/* Colonne gauche sur PC : conditions et prévisions ; `contents` = pile simple sur mobile */}
+        <div className="contents lg:flex lg:flex-col lg:gap-4">
+          <ConditionTiles spot={spot} />
+          <ForecastChart forecast={spot.forecast} />
+        </div>
+        {/* Colonne droite sur PC : marée, planche, bouton de session */}
+        <div className="contents lg:flex lg:flex-col lg:gap-4">
+          <TideChart tide={spot.tide} />
+          <BestBoardCard board={spot.bestBoard} />
+          <div className="hidden lg:block">
+            <SessionButton saved={saved} onSave={() => setSaved(true)} />
+          </div>
+        </div>
       </PageContainer>
       <SessionBar saved={saved} onSave={() => setSaved(true)} />
     </>

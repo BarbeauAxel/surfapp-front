@@ -30,3 +30,4 @@ _(aucun pour l'instant)_
 - `cd6442c` feat(spot): tuiles de conditions
 - `0a3cdde` feat(spot): graphique des prévisions par jour
 - `cada832` feat(spot): courbe de marée et fenêtre idéale
+- `d072c9a` feat(spot): planche idéale et bouton de session fixe
