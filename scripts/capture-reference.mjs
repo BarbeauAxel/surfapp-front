@@ -1,4 +1,4 @@
-﻿// Captures de la maquette de référence : un PNG par écran dans docs/captures/reference/
+// Captures de la maquette de référence : un PNG par écran dans docs/captures/reference/
 import { chromium } from 'playwright'
 import { pathToFileURL } from 'node:url'
 

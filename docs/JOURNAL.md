@@ -1,4 +1,4 @@
-﻿# Journal de développement
+# Journal de développement
 
 > Récapitulatif final en tête (rempli à la fin). Ensuite : commits, décisions, problèmes.
 
@@ -18,3 +18,4 @@ _(aucun pour l'instant)_
 ## Commits
 
 - `972bafe` chore: Playwright, captures de référence et journal
+- `4cb54c2` feat(types): types du domaine

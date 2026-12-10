@@ -1,4 +1,4 @@
-﻿// Génère les icônes PWA depuis public/icon.svg. Usage : npm run icons
+// Génère les icônes PWA depuis public/icon.svg. Usage : npm run icons
 import { readFile } from 'node:fs/promises'
 import sharp from 'sharp'
 

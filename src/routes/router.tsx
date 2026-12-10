@@ -1,4 +1,4 @@
-﻿import {
+import {
   createRootRoute,
   createRoute,
   createRouter,

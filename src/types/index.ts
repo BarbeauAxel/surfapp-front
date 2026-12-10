@@ -1,5 +1,5 @@
-﻿// Types de la maquette. Ils dÃ©crivent ce que le front attend :
-// ils serviront de point de dÃ©part au contrat de l'API C#.
+// Types du domaine. Ils décrivent ce que le front attend :
+// ils serviront de point de départ au contrat de l'API C#.
 
 export type Quality = 'poor' | 'ok' | 'good' | 'great'
 
@@ -11,14 +11,14 @@ export interface SpotSummary {
   id: string
   name: string
   town: string
-  /** Score 0â€“10, dÃ©jÃ  calculÃ© cÃ´tÃ© serveur */
+  /** Score 0–10, déjà calculé côté serveur */
   score: number
   quality: Quality
   waveMin: number
   waveMax: number
   wind: WindRelation
   beginnerFriendly: boolean
-  /** Le spot dÃ©passe le niveau du surfeur connectÃ© */
+  /** Le spot dépasse le niveau du surfeur connecté */
   aboveLevel: boolean
   favorite: boolean
   driveMinutes: number
