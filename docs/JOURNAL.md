@@ -33,3 +33,4 @@ _(aucun pour l'instant)_
 - `d072c9a` feat(spot): planche idéale et bouton de session fixe
 - `c754119` feat(spot): mise en page PC en deux colonnes
 - `3b6a833` feat(planches): classement du jour (lignes dépliables)
+- `5a5eeea` feat(planches): quiver et conseil de location
