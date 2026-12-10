@@ -40,6 +40,17 @@ Audit Lighthouse mobile (simulation 4G ralentie), sur `npm run build` + `npm run
 La version de Lighthouse utilisée n'a plus de catégorie « PWA » : l'installabilité a été vérifiée à la main (manifest, icônes 192/512/maskable, service worker, `apple-touch-icon`).
 
 Scripts utiles (le serveur de dev doit tourner) : `node scripts/capture.mjs <nom> <chemin>` (captures + test de défilement horizontal), `node scripts/check-a11y.mjs` (contrôles d'accessibilité), `node scripts/contrast.mjs` (contrastes des couples de couleurs).
+## Déploiement (Cloudflare Pages)
+
+Le site est statique : `npm run build` produit `dist/`. `public/_redirects` (fallback SPA, pour que `/spots/...` ou `/profil` rechargés ne donnent pas de 404) et `public/_headers` (pas de cache long pour `index.html`, `sw.js` et le manifest, cache immuable pour `assets/`) sont copiés dans `dist/` au build.
+
+Connecter le dépôt :
+
+1. Tableau de bord Cloudflare → **Workers & Pages** → **Create** → onglet **Pages** → **Connect to Git**.
+2. Autoriser GitHub et choisir le dépôt `BarbeauAxel/surfapp-front`, branche de production `main`.
+3. Build settings : framework preset **None** ; build command `npm run build` ; build output directory `dist` ; root directory vide.
+4. **Environment variables** (Production et Preview) : `NODE_VERSION` = `26`.
+5. **Save and Deploy**. Chaque push sur `main` redéploie ; les autres branches ont une URL de prévisualisation.
 ## Documentation
 
 Spécification du produit : [`docs/SPEC.md`](docs/SPEC.md). Maquette visuelle : `docs/maquette/maquette.html`.

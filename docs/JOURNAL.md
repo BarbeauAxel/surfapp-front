@@ -103,3 +103,4 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `c2df0eb` feat(pwa): rechargement automatique après mise à jour du service worker
 - `6e0e50a` docs: journal et récapitulatif
 - `b568c57` fix(pwa): mise à jour proposée au lieu d'un rechargement forcé
+- `4e4b482` chore(deps): retrait de motion
