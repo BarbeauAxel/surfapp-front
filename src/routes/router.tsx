@@ -1,4 +1,9 @@
-﻿import { createRootRoute, createRoute, createRouter, Outlet } from '@tanstack/react-router'
+﻿import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  Outlet,
+} from '@tanstack/react-router'
 
 const rootRoute = createRootRoute({ component: () => <Outlet /> })
 

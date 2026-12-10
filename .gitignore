@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Projet
+dev-dist
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.claude/settings.local.json
