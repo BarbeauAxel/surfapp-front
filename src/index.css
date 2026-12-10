@@ -1,1 +1,69 @@
-﻿
+﻿@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette */
+  --color-ink: #0b1f33;
+  --color-ink-2: #17344f;
+  --color-ink-3: #2a4a68;
+  --color-mist: #a9bcd0;
+  --color-slate: #5b6b7c;
+  --color-foam: #f2f5f8;
+  --color-line: #e3e9ef;
+  --color-edge: #d3dce5;
+  --color-sea: #1667c4;
+  --color-sea-soft: #e3eefa;
+  --color-sky: #8ec5ff;
+  --color-mint: #5fd39b;
+  --color-sun: #ffb547;
+
+  /* Échelle de qualité du score : fond / texte / barre */
+  --color-q-faible-bg: #fde8dd;
+  --color-q-faible-fg: #9a3a0e;
+  --color-q-faible-bar: #e8743b;
+  --color-q-correct-bg: #fff3c7;
+  --color-q-correct-fg: #6b4f00;
+  --color-q-correct-bar: #e0b21a;
+  --color-q-bon-bg: #d9f2e6;
+  --color-q-bon-fg: #0e6b43;
+  --color-q-bon-bar: #1e9e63;
+  --color-q-tres-bon-bg: #d6e8ff;
+  --color-q-tres-bon-fg: #0f4c9a;
+  --color-q-tres-bon-bar: #1667c4;
+
+  /* Rayons */
+  --radius-tile: 12px;
+  --radius-card: 16px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-foam);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  /* Pas de zoom iOS sur les champs */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
