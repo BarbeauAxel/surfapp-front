@@ -1,32 +1,31 @@
-# React + TypeScript + Vite
+﻿# Houle
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web installable (PWA) de prévisions de surf, en français. Zone pilote : Vendée.
 
-Currently, two official plugins are available:
+Cette phase est une **maquette fonctionnelle** : vrais écrans et vraie navigation, données fictives, aucun appel API. Le back ASP.NET Core sera conçu ensuite à partir des types du front.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+React + TypeScript (strict) · Vite · Tailwind CSS v4 · TanStack Router & Query · vite-plugin-pwa (Workbox) · Motion · oxlint · Prettier
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prérequis
 
-## Expanding the Oxlint configuration
+- Node.js ≥ 20 (voir `.nvmrc`)
+- npm
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Commandes
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+| Commande            | Rôle                                         |
+| ------------------- | -------------------------------------------- |
+| `npm install`       | Installer les dépendances                    |
+| `npm run dev`       | Serveur de développement                     |
+| `npm run build`     | Vérification des types + build de production |
+| `npm run preview`   | Servir le build (manifest et service worker) |
+| `npm run lint`      | oxlint                                       |
+| `npm run format`    | Prettier                                     |
+| `npm run typecheck` | `tsc -b`                                     |
+| `npm run icons`     | Régénérer les icônes PWA depuis `public/icon.svg` |
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Documentation
+
+Spécification du produit : [`docs/SPEC.md`](docs/SPEC.md). Maquette visuelle : `docs/maquette/maquette.html`.
