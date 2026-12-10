@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query'
 import { ALL_REGIONS, useZoneStore } from '../lib/zoneStore'
 import {
   boardRankingResult,
@@ -7,6 +7,7 @@ import {
   getSpot,
   listRegions,
   listSpots,
+  locateNearestRegion,
   progress,
   user,
 } from '../mocks/data'
@@ -49,6 +50,11 @@ export function useZone() {
 /** GET /api/regions */
 export function useRegions() {
   return useQuery({ queryKey: queryKeys.regions, queryFn: () => simulate(listRegions()) })
+}
+
+/** GET /api/regions/nearest?lat=&lon= : « Utiliser ma position » (position fictive en maquette). */
+export function useLocateRegion() {
+  return useMutation({ mutationFn: () => simulate(locateNearestRegion(), 700) })
 }
 
 /** GET /api/spots?regionId=&query=&sort=score|distance */

@@ -1,8 +1,17 @@
 import { useNavigate } from '@tanstack/react-router'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useLocateRegion, useZone } from '../api/hooks'
+import { useEffect, useRef, useState } from 'react'
+import { RegionList } from '../components/spots/RegionList'
 import { BoardShape } from '../components/ui/BoardShape'
-import { Field, inputClass } from '../components/ui/Field'
-import { BackIcon, BoardIcon, TrophyIcon, WavesIcon } from '../components/ui/icons'
+import { ChoiceCard } from '../components/ui/ChoiceCard'
+import { WheelPicker } from '../components/ui/WheelPicker'
+import {
+  BackIcon,
+  BoardIcon,
+  CrosshairIcon,
+  TrophyIcon,
+  WavesIcon,
+} from '../components/ui/icons'
 import { Button } from '../components/ui/primitives'
 import { cn } from '../lib/cn'
 import {
@@ -12,43 +21,10 @@ import {
   surfingSinceOptions,
 } from '../lib/labels'
 import { markOnboardingDone } from '../lib/onboarding'
+import { zoneActions } from '../lib/zoneStore'
 import type { BoardType, SkillLevel, SurfingSince } from '../types'
 
-const STEPS = 4
-
-/** Choix unique en cartes, avec vrais boutons radio (clavier et lecteurs d'écran). */
-function ChoiceCard({
-  name,
-  checked,
-  onChange,
-  children,
-  className,
-}: {
-  name: string
-  checked: boolean
-  onChange: () => void
-  children: ReactNode
-  className?: string
-}) {
-  return (
-    <label
-      className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-xl border-[1.5px] px-3.5 text-left transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sea',
-        checked ? 'border-sea bg-sea-soft' : 'border-edge bg-white',
-        className,
-      )}
-    >
-      <input
-        type="radio"
-        name={name}
-        checked={checked}
-        onChange={onChange}
-        className="sr-only"
-      />
-      {children}
-    </label>
-  )
-}
+const STEPS = 5
 
 function Intro({ title, text }: { title: string; text?: string }) {
   return (
@@ -67,7 +43,7 @@ function Intro({ title, text }: { title: string; text?: string }) {
 
 function Welcome() {
   const features = [
-    { Icon: WavesIcon, text: 'Un score clair pour chaque spot de Vendée' },
+    { Icon: WavesIcon, text: 'Un score clair pour chaque spot de France' },
     { Icon: BoardIcon, text: 'La planche de ton quiver adaptée aux conditions' },
     { Icon: TrophyIcon, text: 'Une progression douce, une session par semaine suffit' },
   ]
@@ -76,7 +52,7 @@ function Welcome() {
       <img src="/icon.svg" alt="" width={64} height={64} className="rounded-2xl" />
       <Intro
         title="Bienvenue sur Houle"
-        text="Les prévisions de surf en Vendée, pensées pour ton niveau et ta planche."
+        text="Les prévisions de surf sur toutes les côtes françaises, pensées pour ton niveau et ta planche."
       />
       <ul className="flex flex-col gap-3">
         {features.map(({ Icon, text }) => (
@@ -95,12 +71,15 @@ function Welcome() {
 export default function OnboardingPage() {
   const navigate = useNavigate()
   const [step, setStep] = useState(1)
-  const [age, setAge] = useState('28')
-  const [height, setHeight] = useState('178')
-  const [weight, setWeight] = useState('74')
+  const [age, setAge] = useState(25)
+  const [height, setHeight] = useState(175)
+  const [weight, setWeight] = useState(70)
   const [since, setSince] = useState<SurfingSince>('1-3-ans')
   const [level, setLevel] = useState<SkillLevel>('intermediaire')
   const [boardType, setBoardType] = useState<BoardType>('mid-length')
+  const { homeRegionId } = useZone()
+  const locate = useLocateRegion()
+  const [located, setLocated] = useState<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
 
   // À chaque étape, le focus revient sur le titre (lecteurs d'écran, clavier).
@@ -110,9 +89,10 @@ export default function OnboardingPage() {
       ?.focus({ preventScroll: true })
   }, [step])
 
-  const finish = () => {
+  const finish = (noBoard = false) => {
     markOnboardingDone()
-    void navigate({ to: '/' })
+    if (noBoard) void navigate({ to: '/planches', hash: 'location' })
+    else void navigate({ to: '/' })
   }
   const next = () => (step === STEPS ? finish() : setStep((s) => s + 1))
 
@@ -143,7 +123,7 @@ export default function OnboardingPage() {
               aria-valuemax={STEPS}
               aria-valuenow={step}
               aria-valuetext={`Étape ${step} sur ${STEPS}`}
-              className="grid flex-1 grid-cols-4 gap-1.5"
+              className="grid flex-1 grid-cols-5 gap-1.5"
             >
               {Array.from({ length: STEPS }, (_, i) => (
                 <span
@@ -167,39 +147,33 @@ export default function OnboardingPage() {
                   text="Ces infos servent à calculer le volume de planche qui te convient. Tu pourras les modifier à tout moment."
                 />
                 <div className="grid grid-cols-3 gap-2.5">
-                  <Field label="Âge" unit="ans">
-                    {(id) => (
-                      <input
-                        id={id}
-                        className={inputClass}
-                        inputMode="numeric"
-                        value={age}
-                        onChange={(e) => setAge(e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <Field label="Taille" unit="cm">
-                    {(id) => (
-                      <input
-                        id={id}
-                        className={inputClass}
-                        inputMode="numeric"
-                        value={height}
-                        onChange={(e) => setHeight(e.target.value)}
-                      />
-                    )}
-                  </Field>
-                  <Field label="Poids" unit="kg">
-                    {(id) => (
-                      <input
-                        id={id}
-                        className={inputClass}
-                        inputMode="numeric"
-                        value={weight}
-                        onChange={(e) => setWeight(e.target.value)}
-                      />
-                    )}
-                  </Field>
+                  <WheelPicker
+                    label="Âge"
+                    unit="ans"
+                    min={8}
+                    max={90}
+                    value={age}
+                    onChange={setAge}
+                    valueText={(v) => `${v} ans`}
+                  />
+                  <WheelPicker
+                    label="Taille"
+                    unit="cm"
+                    min={120}
+                    max={215}
+                    value={height}
+                    onChange={setHeight}
+                    valueText={(v) => `${v} centimètres`}
+                  />
+                  <WheelPicker
+                    label="Poids"
+                    unit="kg"
+                    min={30}
+                    max={150}
+                    value={weight}
+                    onChange={setWeight}
+                    valueText={(v) => `${v} kilogrammes`}
+                  />
                 </div>
               </>
             )}
@@ -257,8 +231,38 @@ export default function OnboardingPage() {
             {step === 4 && (
               <>
                 <Intro
-                  title="Ta première planche"
-                  text="Choisis le type de planche que tu utilises le plus. Tu pourras compléter son volume et ses dimensions plus tard."
+                  title="Où surfes-tu le plus souvent ?"
+                  text="On t’affiche d’abord les spots de cette zone et on calcule les distances depuis celle-ci."
+                />
+                <Button
+                  variant="soft"
+                  size="md"
+                  className="w-full gap-2"
+                  disabled={locate.isPending}
+                  onClick={() =>
+                    locate.mutate(undefined, {
+                      onSuccess: (r) => {
+                        zoneActions.setHome(r.id)
+                        setLocated(r.name)
+                      },
+                    })
+                  }
+                >
+                  <CrosshairIcon size={18} />
+                  {locate.isPending ? 'Localisation…' : 'Utiliser ma position'}
+                </Button>
+                <p role="status" className="-mt-2 text-xs text-slate">
+                  {located ? `Zone la plus proche : ${located}.` : ''}
+                </p>
+                <RegionList value={homeRegionId} onChange={zoneActions.setHome} />
+              </>
+            )}
+
+            {step === 5 && (
+              <>
+                <Intro
+                  title="Ta planche"
+                  text="Celle avec laquelle tu surfes le plus souvent. Tu pourras ajouter tes autres planches ensuite, depuis l’onglet Planches."
                 />
                 <fieldset>
                   <legend className="sr-only">Type de planche</legend>
@@ -291,9 +295,9 @@ export default function OnboardingPage() {
               variant="soft"
               size="md"
               className="w-full border-0 bg-transparent text-slate"
-              onClick={finish}
+              onClick={() => finish(true)}
             >
-              Je n’ai pas de planche
+              Je n’ai pas encore de planche
             </Button>
           )}
         </div>

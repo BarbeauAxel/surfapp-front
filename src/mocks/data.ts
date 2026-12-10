@@ -44,6 +44,17 @@ const normalize = (v: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
 
+/** GET /api/regions/nearest : région la plus proche d'une position fictive (Nantes). */
+export function locateNearestRegion(): Region {
+  const here = { latitude: 47.22, longitude: -1.55 }
+  const nearest = [...regionsBase].sort(
+    (a, b) =>
+      distanceKm(here.latitude, here.longitude, a.latitude, a.longitude) -
+      distanceKm(here.latitude, here.longitude, b.latitude, b.longitude),
+  )[0]
+  return listRegions().find((r) => r.id === nearest.id) ?? listRegions()[0]
+}
+
 /** GET /api/spots : filtre par région et par recherche, trié par score ou par distance. */
 export function listSpots(
   { regionId, query, sort }: SpotsQuery,

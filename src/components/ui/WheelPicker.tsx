@@ -169,11 +169,13 @@ export function WheelPicker({
 
   const onClick = (e: MouseEvent<HTMLDivElement>) => {
     if (drag.current?.moved) return
-    const item = (e.target as HTMLElement).closest<HTMLElement>('[data-i]')
-    if (item) {
-      silent.current = false
-      scrollToIndex(Number(item.dataset.i), true)
-    }
+    const el = scroller.current
+    if (!el) return
+    // La capture du pointeur (glisser souris) fait cibler le conteneur : on retrouve la ligne par sa position.
+    const y = e.clientY - el.getBoundingClientRect().top + el.scrollTop - PAD
+    const i = Math.min(count - 1, Math.max(0, Math.floor(y / ITEM_H)))
+    silent.current = false
+    scrollToIndex(i, true)
   }
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {

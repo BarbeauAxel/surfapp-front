@@ -105,3 +105,7 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `b568c57` fix(pwa): mise à jour proposée au lieu d'un rechargement forcé
 - `4e4b482` chore(deps): retrait de motion
 - `cf7a8f5` chore(deploy): configuration Cloudflare Pages
+- `f09edaf` feat(data): couverture France entière, régions et 44 spots, hooks useRegions et useSpots filtrés
+- `3b3de43` feat(ui): feuille modale Sheet, liste de régions et sélecteur de zone
+- `7f66c2c` feat(spots): zone de l'utilisateur, recherche, tri et liste groupée par région
+- `8b9d5f0` feat(ui): WheelPicker, sélecteur à roue vertical avec scroll-snap
