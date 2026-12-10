@@ -1,11 +1,14 @@
+import { useState } from 'react'
 import { getRouteApi, Link } from '@tanstack/react-router'
 import { useSpot } from '../api/hooks'
 import { NotFoundError } from '../api/simulate'
 import { PageContainer } from '../components/layout/PageContainer'
+import { BestBoardCard } from '../components/spot/BestBoardCard'
 import { ConditionTiles } from '../components/spot/ConditionTiles'
 import { ForecastChart } from '../components/spot/ForecastChart'
-import { TideChart } from '../components/spot/TideChart'
+import { SessionBar } from '../components/spot/SessionAction'
 import { SpotHeader } from '../components/spot/SpotHeader'
+import { TideChart } from '../components/spot/TideChart'
 import { buttonClass, Skeleton } from '../components/ui/primitives'
 
 const route = getRouteApi('/spots/$spotId')
@@ -32,6 +35,7 @@ function SpotSkeleton() {
 export default function SpotPage() {
   const { spotId } = route.useParams()
   const { data: spot, error } = useSpot(spotId)
+  const [saved, setSaved] = useState(false) // état d'interface local, non persisté
 
   if (error instanceof NotFoundError) {
     return (
@@ -49,11 +53,13 @@ export default function SpotPage() {
   return (
     <>
       <SpotHeader spot={spot} />
-      <PageContainer className="flex flex-col gap-4 py-4 pb-28 lg:pb-8">
+      <PageContainer className="flex flex-col gap-4 py-4 pb-32 lg:pb-8">
         <ConditionTiles spot={spot} />
         <ForecastChart forecast={spot.forecast} />
         <TideChart tide={spot.tide} />
+        <BestBoardCard board={spot.bestBoard} />
       </PageContainer>
+      <SessionBar saved={saved} onSave={() => setSaved(true)} />
     </>
   )
 }

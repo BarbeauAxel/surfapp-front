@@ -29,3 +29,4 @@ _(aucun pour l'instant)_
 - `31d9c90` feat(spot): en-tête, score et explication
 - `cd6442c` feat(spot): tuiles de conditions
 - `0a3cdde` feat(spot): graphique des prévisions par jour
+- `cada832` feat(spot): courbe de marée et fenêtre idéale

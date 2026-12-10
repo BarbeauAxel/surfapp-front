@@ -34,6 +34,15 @@
 
   /* Animations */
   --animate-bar-in: bar-in 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-meter-in: meter-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  @keyframes meter-in {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
   --animate-sheet-in: sheet-in 220ms ease-out both;
   @keyframes bar-in {
     from {
