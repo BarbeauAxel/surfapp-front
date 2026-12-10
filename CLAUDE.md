@@ -8,8 +8,8 @@ Références : `docs/SPEC.md` (produit) et `docs/maquette/maquette.html` (visuel
 
 ## Stack
 
-React + TypeScript strict + Vite · Tailwind CSS v4 (`@tailwindcss/vite`, jetons dans `@theme` de `src/index.css`, pas de `tailwind.config.js`) · TanStack Router (routes en code, `src/routes/router.tsx`, `defaultViewTransition`) · TanStack Query · vite-plugin-pwa (`autoUpdate`) · Motion · oxlint · Prettier.
-Interdits : Next.js, librairie de composants UI, librairie de graphiques (SVG maison).
+React + TypeScript strict + Vite · Tailwind CSS v4 (`@tailwindcss/vite`, jetons dans `@theme` de `src/index.css`, pas de `tailwind.config.js`) · TanStack Router (routes en code, `src/routes/router.tsx`, `defaultViewTransition`) · TanStack Query · vite-plugin-pwa (`prompt` : bandeau « Nouvelle version disponible », jamais pendant l'onboarding ni le formulaire d'ajout) · oxlint · Prettier.
+Animations en CSS (pas de librairie d'animation). Interdits : Next.js, librairie de composants UI, librairie de graphiques (SVG maison).
 
 ## Structure
 
@@ -43,5 +43,4 @@ Phase maquette terminée : tous les écrans de `docs/SPEC.md` sont construits, v
 ## À faire
 
 - Mode sombre (`prefers-color-scheme`) : non fait.
-- Motion est installé mais non utilisé : les animations sont en CSS (apparition des barres, des jauges, dépliage). À employer seulement si un besoin apparaît.
 - Brancher le vrai back : ne changer que les `queryFn` de `src/api/hooks.ts`.

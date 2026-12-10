@@ -8,7 +8,7 @@ Vérifié : aucun défilement horizontal sur 7 routes × 7 largeurs (360, 390, 4
 
 ### Ce qui reste
 - Mode sombre (`prefers-color-scheme`) : non fait (optionnel, en dernier dans la consigne).
-- Motion est installé mais **non utilisé** : les animations (apparition des barres, jauges, dépliage, feuilles) sont en CSS, ce qui suffit et reste fluide.
+- Motion a été retiré (inutilisé) : les animations (apparition des barres, jauges, dépliage, feuilles) sont en CSS, ce qui suffit et reste fluide.
 - Pas de test sur appareil réel (iOS/Android) : l'invite d'installation a été testée avec un événement `beforeinstallprompt` simulé et un user-agent iPhone émulé.
 - Aucun point **bloqué**.
 
@@ -24,7 +24,7 @@ Vérifié : aucun défilement horizontal sur 7 routes × 7 largeurs (360, 390, 4
 - Courbe de marée tracée par interpolation cosinus depuis les extrema fournis (période 12 h 25) : le back pourra renvoyer directement une série de points.
 - Bordure des cases/radios non cochées assombrie (`--color-control` #7F91A4) pour atteindre 3:1 sur blanc (WCAG 1.4.11) ; les bordures de champs et cartes gardent la teinte de la maquette.
 - Onglets du bas masqués sur la fiche spot et le formulaire d'ajout (barre d'action fixe à la place), comme la fiche spot de la maquette. Sur PC, le bouton de session est dans la colonne de droite.
-- Rechargement automatique de la page quand un nouveau service worker prend la main (`src/lib/swUpdate.ts`) : sans cela, la mise à jour n'apparaissait qu'au 2ᵉ rechargement. Cela peut interrompre une saisie lors d'un déploiement ; acceptable pour une maquette.
+- Mise à jour du service worker : remplacé le rechargement forcé par un bandeau « Nouvelle version disponible » (`registerType: 'prompt'`), différé pendant l'onboarding et le formulaire d'ajout.
 - Police Manrope chargée sans bloquer le rendu (`media="print"` puis `all`) et `public/robots.txt` ajouté (Lighthouse SEO 92 → 100).
 - La date de l'en-tête de l'accueil est la vraie date du jour (la maquette montrait « Mardi 20 octobre »). Les libellés de jours et de semaines viennent du mock (Auj./Ven./Sam./Dim./Lun., S45–S50).
 - Texte du conseil de location rédigé librement (la spec ne le donne pas), sans nom de boutique.
@@ -102,3 +102,4 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `f5dee82` feat(pwa): bandeau hors ligne et états vides
 - `c2df0eb` feat(pwa): rechargement automatique après mise à jour du service worker
 - `6e0e50a` docs: journal et récapitulatif
+- `b568c57` fix(pwa): mise à jour proposée au lieu d'un rechargement forcé

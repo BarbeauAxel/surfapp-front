@@ -6,7 +6,7 @@ Cette phase est une **maquette fonctionnelle** : vrais écrans et vraie navigati
 
 ## Stack
 
-React + TypeScript (strict) · Vite · Tailwind CSS v4 · TanStack Router & Query · vite-plugin-pwa (Workbox) · Motion · oxlint · Prettier
+React + TypeScript (strict) · Vite · Tailwind CSS v4 · TanStack Router & Query · vite-plugin-pwa (Workbox) · oxlint · Prettier
 
 ## Prérequis
 
