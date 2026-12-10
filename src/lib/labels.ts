@@ -1,5 +1,6 @@
 import type {
   BoardType,
+  Facade,
   Quality,
   SkillLevel,
   SurfingSince,
@@ -70,3 +71,9 @@ export const boardTypes: BoardType[] = [
   'shortboard',
   'gun',
 ]
+
+export const facadeLabel: Record<Facade, string> = {
+  manche: 'Manche',
+  atlantique: 'Atlantique',
+  mediterranee: 'Méditerranée',
+}

@@ -108,3 +108,22 @@ export const CompassIcon = make(
     <path d="M15.5 8.5l-2 5-5 2 2-5z" />
   </>,
 )
+export const CloseIcon = make(<path d="M6 6l12 12M18 6L6 18" />)
+export const SearchIcon = make(
+  <>
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.5-3.5" />
+  </>,
+)
+export const PinIcon = make(
+  <>
+    <path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z" />
+    <circle cx="12" cy="9.5" r="2.5" />
+  </>,
+)
+export const CrosshairIcon = make(
+  <>
+    <circle cx="12" cy="12" r="7" />
+    <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+  </>,
+)

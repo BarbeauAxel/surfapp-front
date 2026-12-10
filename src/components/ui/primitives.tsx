@@ -159,12 +159,15 @@ export function SegmentedControl<T extends string>({
   onChange,
   label,
   className,
+  onFoam = false,
 }: {
   options: { value: T; label: string }[]
   value: T
   onChange: (v: T) => void
   label: string
   className?: string
+  /** Fond de page (et non de carte) : les boutons inactifs deviennent blancs pour rester visibles */
+  onFoam?: boolean
 }) {
   return (
     <div role="group" aria-label={label} className={cn('flex gap-1.5', className)}>
@@ -178,7 +181,11 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               'relative h-9 flex-1 rounded-[10px] text-[13px] font-extrabold transition-colors duration-150 before:absolute before:inset-x-0 before:-inset-y-1 before:content-[""]',
-              on ? 'bg-ink text-white' : 'bg-foam text-ink hover:bg-line',
+              on
+                ? 'bg-ink text-white'
+                : onFoam
+                  ? 'border border-edge bg-white text-ink hover:bg-foam'
+                  : 'bg-foam text-ink hover:bg-line',
             )}
           >
             {o.label}
