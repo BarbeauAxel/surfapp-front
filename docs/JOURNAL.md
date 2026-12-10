@@ -17,3 +17,4 @@ _(aucun pour l'instant)_
 
 ## Commits
 
+- `972bafe` chore: Playwright, captures de référence et journal
