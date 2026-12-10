@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { cn } from '../../lib/cn'
+import { InstallPrompt } from './InstallPrompt'
 import { navItems } from './nav'
 
 /** Barre latérale fixe pour les écrans ≥ 1024 px. */
@@ -34,6 +35,9 @@ export function Sidebar({ pathname }: { pathname: string }) {
           })}
         </ul>
       </nav>
+      <div className="mt-auto">
+        <InstallPrompt compact />
+      </div>
     </aside>
   )
 }

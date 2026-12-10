@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useState, type ReactNode } from 'react'
 import { useUser } from '../api/hooks'
+import { InstallPrompt } from '../components/layout/InstallPrompt'
 import { DarkHeader, PageContainer } from '../components/layout/PageContainer'
 import { Card, Skeleton } from '../components/ui/primitives'
 import { ChevronRightIcon } from '../components/ui/icons'
@@ -130,6 +131,7 @@ export default function ProfilePage() {
               </Section>
             </div>
             <div className="contents lg:flex lg:flex-col lg:gap-4">
+              <InstallPrompt />
               <Card className="p-0">
                 <button
                   type="button"

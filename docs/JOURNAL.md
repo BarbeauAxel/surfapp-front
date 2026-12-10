@@ -38,3 +38,4 @@ _(aucun pour l'instant)_
 - `4b0302f` feat(progression): niveau, XP et série hebdomadaire
 - `255dd2d` feat(progression): quêtes, leçon du jour et badges
 - `95d15d0` feat(profil): écran profil
+- `c855e11` feat(onboarding): parcours en 4 étapes avec redirection au premier lancement
