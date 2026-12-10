@@ -26,6 +26,20 @@ React + TypeScript (strict) · Vite · Tailwind CSS v4 · TanStack Router & Quer
 | `npm run typecheck` | `tsc -b`                                     |
 | `npm run icons`     | Régénérer les icônes PWA depuis `public/icon.svg` |
 
+## Qualité
+
+Audit Lighthouse mobile (simulation 4G ralentie), sur `npm run build` + `npm run preview`, le 10/12/2026 :
+
+| Écran       | Performance | Accessibilité | Bonnes pratiques | SEO |
+| ----------- | ----------- | ------------- | ---------------- | --- |
+| Spots (`/`) | 98          | 100           | 100              | 100 |
+| Fiche spot  | 100         | 100           | 100              | 100 |
+| Planches    | 100         | 100           | 100              | 100 |
+| Progression | 96          | 100           | 100              | 100 |
+
+La version de Lighthouse utilisée n'a plus de catégorie « PWA » : l'installabilité a été vérifiée à la main (manifest, icônes 192/512/maskable, service worker, `apple-touch-icon`).
+
+Scripts utiles (le serveur de dev doit tourner) : `node scripts/capture.mjs <nom> <chemin>` (captures + test de défilement horizontal), `node scripts/check-a11y.mjs` (contrôles d'accessibilité), `node scripts/contrast.mjs` (contrastes des couples de couleurs).
 ## Documentation
 
 Spécification du produit : [`docs/SPEC.md`](docs/SPEC.md). Maquette visuelle : `docs/maquette/maquette.html`.

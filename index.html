@@ -16,10 +16,19 @@
     <meta name="apple-mobile-web-app-title" content="Houle" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Feuille de police non bloquante pour le rendu (media=print puis all) -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap"
+      />
+    </noscript>
     <title>Houle</title>
   </head>
   <body>
