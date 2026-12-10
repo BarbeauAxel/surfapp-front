@@ -20,3 +20,4 @@ _(aucun pour l'instant)_
 - `972bafe` chore: Playwright, captures de référence et journal
 - `4cb54c2` feat(types): types du domaine
 - `8de3b93` feat(mocks): données fictives des spots, planches et progression
+- `617fb1b` feat(api): hooks de données simulées avec TanStack Query
