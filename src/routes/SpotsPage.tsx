@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { useUser } from '../api/hooks'
-import { DarkHeader } from '../components/layout/PageContainer'
+import { DarkHeader, PageContainer } from '../components/layout/PageContainer'
 import { BestChoiceCard } from '../components/spots/BestChoiceCard'
+import { SpotList } from '../components/spots/SpotList'
 import { FlameIcon } from '../components/ui/icons'
 import { Skeleton } from '../components/ui/primitives'
 import { longDate } from '../lib/format'
@@ -44,6 +45,9 @@ export default function SpotsPage() {
         <Greeting />
         <BestChoiceCard />
       </DarkHeader>
+      <PageContainer>
+        <SpotList />
+      </PageContainer>
     </>
   )
 }
