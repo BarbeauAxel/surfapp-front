@@ -12,7 +12,7 @@ export function SpotRow({ spot }: { spot: SpotSummary }) {
     <Link
       to="/spots/$spotId"
       params={{ spotId: spot.id }}
-      className="flex min-h-[68px] items-center gap-3 rounded-[14px] bg-white px-3.5 py-3 transition-transform duration-150 active:scale-[0.99]"
+      className="flex h-full min-h-[68px] items-center gap-3 rounded-[14px] bg-white px-3.5 py-3 transition-transform duration-150 active:scale-[0.99]"
     >
       <ScoreTile score={spot.score} quality={spot.quality} />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
