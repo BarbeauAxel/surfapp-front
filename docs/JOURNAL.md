@@ -27,3 +27,4 @@ _(aucun pour l'instant)_
 - `0e1770a` feat(spots): liste des spots et filtres
 - `30eda07` feat(spots): mise en page PC en deux colonnes alignées
 - `31d9c90` feat(spot): en-tête, score et explication
+- `cd6442c` feat(spot): tuiles de conditions

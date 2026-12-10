@@ -3,6 +3,7 @@ import { useSpot } from '../api/hooks'
 import { NotFoundError } from '../api/simulate'
 import { PageContainer } from '../components/layout/PageContainer'
 import { ConditionTiles } from '../components/spot/ConditionTiles'
+import { ForecastChart } from '../components/spot/ForecastChart'
 import { SpotHeader } from '../components/spot/SpotHeader'
 import { buttonClass, Skeleton } from '../components/ui/primitives'
 
@@ -49,6 +50,7 @@ export default function SpotPage() {
       <SpotHeader spot={spot} />
       <PageContainer className="flex flex-col gap-4 py-4 pb-28 lg:pb-8">
         <ConditionTiles spot={spot} />
+        <ForecastChart forecast={spot.forecast} />
       </PageContainer>
     </>
   )
