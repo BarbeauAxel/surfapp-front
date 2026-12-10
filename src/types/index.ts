@@ -5,12 +5,38 @@ export type Quality = 'poor' | 'ok' | 'good' | 'great'
 
 export type WindRelation = 'offshore' | 'side' | 'onshore'
 
+/** Façade maritime */
+export type Facade = 'manche' | 'atlantique' | 'mediterranee'
+
+export interface Region {
+  id: string
+  name: string
+  facade: Facade
+  /** Centre approximatif de la région (sert d'origine aux distances en maquette) */
+  latitude: number
+  longitude: number
+  spotCount: number
+}
+
+export type SpotSort = 'score' | 'distance'
+
+/** Paramètres de GET /api/spots */
+export interface SpotsQuery {
+  regionId?: string
+  /** Recherche sur le nom du spot ou de la ville */
+  query?: string
+  sort: SpotSort
+}
+
 export type SkillLevel = 'debutant' | 'intermediaire' | 'confirme' | 'expert'
 
 export interface SpotSummary {
   id: string
   name: string
   town: string
+  regionId: string
+  latitude: number
+  longitude: number
   /** Score 0–10, déjà calculé côté serveur */
   score: number
   quality: Quality
@@ -21,7 +47,8 @@ export interface SpotSummary {
   /** Le spot dépasse le niveau du surfeur connecté */
   aboveLevel: boolean
   favorite: boolean
-  driveMinutes: number
+  /** Distance à la zone habituelle de l'utilisateur, en km (calculée côté serveur) */
+  distanceKm: number
 }
 
 export interface ScoreReason {
@@ -46,6 +73,8 @@ export interface TideInfo {
   highTime: string
   highHeight: number
   coefficient: number
+  /** Marée quasi nulle (Méditerranée) : pas de courbe à afficher */
+  negligible: boolean
   /** ex. « mi-marée montante » */
   idealWindow: string
   /** Fenêtre idéale, au format HH:mm (calculée côté serveur) */
@@ -82,6 +111,8 @@ export interface Board {
   volumeL: number
   dimensions: string
   fins: string
+  /** Planche principale (exactement une par utilisateur) */
+  isMain: boolean
 }
 
 export interface BoardRecommendation {
@@ -113,8 +144,9 @@ export interface Badge {
 export type SurfingSince = 'jamais' | 'moins-1-an' | '1-3-ans' | 'plus-3-ans'
 
 export interface UserPreferences {
-  homeArea: string
-  maxDriveMinutes: number
+  /** Zone habituelle : origine des distances */
+  homeRegionId: string
+  maxDistanceKm: number
   notifications: boolean
 }
 

@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useBestChoice } from '../../api/hooks'
-import { cardinalShort, driveLabel, fr1, waveRange } from '../../lib/format'
+import { cardinalShort, fr1, kmLabel, waveRange } from '../../lib/format'
 import { tideStateLabel } from '../../lib/labels'
 import { QualityPill, Kicker, Skeleton } from '../ui/primitives'
 import { cn } from '../../lib/cn'
@@ -37,7 +37,7 @@ export function BestChoiceCard({ className }: { className?: string }) {
           <Kicker>Meilleur choix pour toi</Kicker>
           <span className="text-xl font-extrabold">{spot.name}</span>
           <span className="text-[13px] text-slate">
-            {spot.town} · {driveLabel(spot.driveMinutes)}
+            {spot.town} · {kmLabel(spot.distanceKm)}
           </span>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">

@@ -1,160 +1,65 @@
-// Données fictives de la maquette. Aucune valeur n'est réelle. Import à adapter : '../types'.
+// Données fictives. Aucune valeur n'est réelle.
+// Ce fichier n'est lu QUE par les queryFn de src/api/ : il joue le rôle du serveur.
 import type {
+  BestChoice,
   Board,
+  BoardRanking,
   BoardRecommendation,
   ForecastDay,
+  Progress,
   Quality,
+  Region,
   SpotDetail,
   SpotSummary,
-  BestChoice,
-  BoardRanking,
-  Progress,
+  SpotsQuery,
+  TideInfo,
   UserProfile,
 } from '../types'
+import { distanceKm } from './geo'
+import { regionsBase } from './regions'
+import { rawSpots, type RawSpot } from './spots'
 
-export const spots: SpotSummary[] = [
-  {
-    id: 'la-sauzaie',
-    name: 'La Sauzaie',
-    town: 'Brétignolles-sur-Mer',
-    score: 8.1,
-    quality: 'great',
-    waveMin: 1.4,
-    waveMax: 1.8,
-    wind: 'offshore',
-    beginnerFriendly: false,
-    aboveLevel: true,
-    favorite: false,
-    driveMinutes: 32,
-  },
-  {
-    id: 'sauveterre',
-    name: 'Sauveterre',
-    town: 'Olonne-sur-Mer',
-    score: 7.4,
-    quality: 'good',
-    waveMin: 1.0,
-    waveMax: 1.4,
-    wind: 'offshore',
-    beginnerFriendly: true,
-    aboveLevel: false,
-    favorite: true,
-    driveMinutes: 18,
-  },
-  {
-    id: 'l-aubraie',
-    name: "L'Aubraie",
-    town: "Les Sables-d'Olonne",
-    score: 6.8,
-    quality: 'good',
-    waveMin: 1.2,
-    waveMax: 1.6,
-    wind: 'offshore',
-    beginnerFriendly: false,
-    aboveLevel: false,
-    favorite: true,
-    driveMinutes: 15,
-  },
-  {
-    id: 'les-dunes',
-    name: 'Les Dunes',
-    town: 'Brétignolles-sur-Mer',
-    score: 6.5,
-    quality: 'good',
-    waveMin: 1.0,
-    waveMax: 1.4,
-    wind: 'side',
-    beginnerFriendly: true,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 28,
-  },
-  {
-    id: 'tanchet',
-    name: 'Tanchet',
-    town: "Les Sables-d'Olonne",
-    score: 6.1,
-    quality: 'ok',
-    waveMin: 0.8,
-    waveMax: 1.2,
-    wind: 'side',
-    beginnerFriendly: false,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 14,
-  },
-  {
-    id: 'les-conches',
-    name: 'Les Conches',
-    town: 'Longeville-sur-Mer',
-    score: 5.8,
-    quality: 'ok',
-    waveMin: 0.8,
-    waveMax: 1.0,
-    wind: 'side',
-    beginnerFriendly: true,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 35,
-  },
-  {
-    id: 'grande-plage-st-gilles',
-    name: 'Grande Plage',
-    town: 'Saint-Gilles-Croix-de-Vie',
-    score: 5.2,
-    quality: 'ok',
-    waveMin: 0.6,
-    waveMax: 1.0,
-    wind: 'offshore',
-    beginnerFriendly: true,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 38,
-  },
-  {
-    id: 'bud-bud',
-    name: 'Bud-Bud',
-    town: 'Longeville-sur-Mer',
-    score: 4.0,
-    quality: 'poor',
-    waveMin: 0.5,
-    waveMax: 0.8,
-    wind: 'side',
-    beginnerFriendly: false,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 36,
-  },
-  {
-    id: 'la-terriere',
-    name: 'La Terrière',
-    town: 'La Tranche-sur-Mer',
-    score: 3.6,
-    quality: 'poor',
-    waveMin: 0.4,
-    waveMax: 0.6,
-    wind: 'onshore',
-    beginnerFriendly: true,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 45,
-  },
-  {
-    id: 'grande-plage-sables',
-    name: 'Grande Plage',
-    town: "Les Sables-d'Olonne",
-    score: 2.4,
-    quality: 'poor',
-    waveMin: 0.2,
-    waveMax: 0.4,
-    wind: 'offshore',
-    beginnerFriendly: true,
-    aboveLevel: false,
-    favorite: false,
-    driveMinutes: 12,
-  },
-]
+// ───────── Régions et spots (avec distance à la zone de l'utilisateur) ─────────
 
+export function listRegions(): Region[] {
+  return regionsBase.map((r) => ({
+    ...r,
+    spotCount: rawSpots.filter((s) => s.regionId === r.id).length,
+  }))
+}
+
+const regionOf = (id: string) => regionsBase.find((r) => r.id === id) ?? regionsBase[2]
+
+function withDistance(s: RawSpot, homeRegionId: string): SpotSummary {
+  const home = regionOf(homeRegionId)
+  return {
+    ...s,
+    distanceKm: distanceKm(home.latitude, home.longitude, s.latitude, s.longitude),
+  }
+}
+
+const normalize = (v: string) =>
+  v
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+
+/** GET /api/spots : filtre par région et par recherche, trié par score ou par distance. */
+export function listSpots(
+  { regionId, query, sort }: SpotsQuery,
+  homeRegionId: string,
+): SpotSummary[] {
+  const q = normalize((query ?? '').trim())
+  return rawSpots
+    .filter((s) => !regionId || s.regionId === regionId)
+    .filter((s) => !q || normalize(`${s.name} ${s.town}`).includes(q))
+    .map((s) => withDistance(s, homeRegionId))
+    .sort((a, b) =>
+      sort === 'distance'
+        ? a.distanceKm - b.distanceKm || b.score - a.score
+        : b.score - a.score || a.distanceKm - b.distanceKm,
+    )
+}
 export const boards: Board[] = [
   {
     id: 'mid-72',
@@ -163,6 +68,7 @@ export const boards: Board[] = [
     volumeL: 48,
     dimensions: '21 ¾ × 2 ¾',
     fins: '2+1',
+    isMain: true,
   },
   {
     id: 'fish-510',
@@ -171,6 +77,7 @@ export const boards: Board[] = [
     volumeL: 34,
     dimensions: '21 × 2 ½',
     fins: 'Twin',
+    isMain: false,
   },
   {
     id: 'short-60',
@@ -179,6 +86,7 @@ export const boards: Board[] = [
     volumeL: 29,
     dimensions: '19 ¼ × 2 ⅜',
     fins: 'Thruster',
+    isMain: false,
   },
 ]
 
@@ -258,12 +166,71 @@ const sampleForecast: ForecastDay[] = [
   ]),
 ]
 
-export function getSpot(id: string): SpotDetail | undefined {
-  const s = spots.find((x) => x.id === id)
-  if (!s) return undefined
+const waterTempByRegion: Record<string, number> = {
+  manche: 11,
+  bretagne: 12,
+  'pays-de-la-loire': 15,
+  charente: 15,
+  gironde: 14,
+  landes: 14,
+  'pays-basque': 15,
+  mediterranee: 14,
+}
+
+const reefs = new Set(['la-sauzaie', 'la-palue'])
+
+/** Mêmes créneaux pour tous les spots, mis à l'échelle de la taille moyenne du spot. */
+function scaledForecast(spot: RawSpot): ForecastDay[] {
+  const factor = (spot.waveMin + spot.waveMax) / 2 / 1.2
+  return sampleForecast.map((d) => ({
+    ...d,
+    slots: d.slots.map((sl) => ({
+      ...sl,
+      waveHeight: Math.max(0.1, Math.round(sl.waveHeight * factor * 10) / 10),
+    })),
+  }))
+}
+
+function tideFor(spot: RawSpot): TideInfo {
+  const region = regionOf(spot.regionId)
+  if (region.facade === 'mediterranee') {
+    // Marée quasi nulle : le front affiche un message plutôt qu'une courbe.
+    return {
+      lowTime: '04:30',
+      lowHeight: 0.1,
+      highTime: '10:50',
+      highHeight: 0.3,
+      coefficient: 0,
+      idealWindow: 'sans objet',
+      idealStart: '00:00',
+      idealEnd: '00:00',
+      negligible: true,
+    }
+  }
+  const big = region.facade === 'manche'
+  return {
+    lowTime: '08:12',
+    lowHeight: big ? 1.4 : 1.1,
+    highTime: '14:26',
+    highHeight: big ? 8.6 : 5.4,
+    coefficient: big ? 88 : 78,
+    idealWindow: 'mi-marée montante',
+    idealStart: '10:00',
+    idealEnd: '13:00',
+    negligible: false,
+  }
+}
+
+/** GET /api/spots/{id} */
+export function getSpot(id: string, homeRegionId: string): SpotDetail | undefined {
+  const raw = rawSpots.find((x) => x.id === id)
+  if (!raw) return undefined
+  const s = withDistance(raw, homeRegionId)
+  const temp = waterTempByRegion[s.regionId] ?? 14
+  const avg = (s.waveMin + s.waveMax) / 2
   return {
     ...s,
-    breakType: s.id === 'la-sauzaie' ? 'Reef' : 'Beach break',
+    breakType: reefs.has(s.id) ? 'Reef' : 'Beach break',
     levelLabel: s.aboveLevel
       ? 'Confirmés'
       : s.beginnerFriendly
@@ -280,27 +247,23 @@ export function getSpot(id: string): SpotDetail | undefined {
       },
       { positive: false, text: "Vent qui tourne side-shore en fin d'après-midi" },
     ],
-    swellHeight: 1.6,
+    swellHeight: Math.round(avg * 1.3 * 10) / 10,
     swellPeriod: 11,
     swellDirection: 'Ouest',
     swellDegrees: 270,
     windSpeed: 12,
     windDirection: 'Est',
     windDegrees: 90,
-    waterTemp: 15,
-    wetsuit: 'Combi 4/3 mm',
-    waveSizeLabel: 'Taille épaule à tête',
-    forecast: sampleForecast,
-    tide: {
-      lowTime: '08:12',
-      lowHeight: 1.1,
-      highTime: '14:26',
-      highHeight: 5.4,
-      coefficient: 78,
-      idealWindow: 'mi-marée montante',
-      idealStart: '10:00',
-      idealEnd: '13:00',
-    },
+    waterTemp: temp,
+    wetsuit: temp <= 12 ? 'Combi 5/4 mm, cagoule' : 'Combi 4/3 mm',
+    waveSizeLabel:
+      avg >= 1.7
+        ? 'Taille tête à surcote'
+        : avg >= 1.1
+          ? 'Taille épaule à tête'
+          : 'Taille genou à taille',
+    forecast: scaledForecast(raw),
+    tide: tideFor(raw),
     bestBoard: boardRanking[0],
   }
 }
@@ -313,18 +276,31 @@ export const user: UserProfile = {
   weightKg: 74,
   surfingSince: '1-3-ans',
   streakWeeks: 3,
-  preferences: { homeArea: 'Vendée', maxDriveMinutes: 45, notifications: false },
+  preferences: {
+    homeRegionId: 'pays-de-la-loire',
+    maxDistanceKm: 100,
+    notifications: false,
+  },
 }
 
-export const bestChoice: BestChoice = {
-  spot: spots[1],
-  windSpeed: 12,
-  windDirection: 'Est',
-  tideState: 'rising',
-  boardName: "Mid-length 7'2",
-  boardHint: 'vagues molles, de la rame',
+/** GET /api/spots/best : meilleur score parmi les spots à ta portée et à ton niveau. */
+export function getBestChoice(homeRegionId: string): BestChoice {
+  const candidates = rawSpots
+    .map((s) => withDistance(s, homeRegionId))
+    .filter((s) => !s.aboveLevel && s.distanceKm <= user.preferences.maxDistanceKm)
+  const best =
+    candidates.sort((a, b) => b.score - a.score)[0] ??
+    withDistance(rawSpots[1], homeRegionId)
+  const main = boards.find((b) => b.isMain) ?? boards[0]
+  return {
+    spot: best,
+    windSpeed: 12,
+    windDirection: 'Est',
+    tideState: 'rising',
+    boardName: main.name,
+    boardHint: 'vagues molles, de la rame',
+  }
 }
-
 export const boardRankingResult: BoardRanking = {
   context: {
     periodLabel: "Aujourd'hui · 10h–13h",

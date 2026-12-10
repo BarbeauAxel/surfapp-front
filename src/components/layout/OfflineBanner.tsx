@@ -17,7 +17,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 export function OfflineBanner() {
   const online = useSyncExternalStore(subscribe, () => navigator.onLine)
   // Date de la dernière donnée reçue (la maquette n'a pas de vrai horodatage serveur).
-  const { dataUpdatedAt } = useSpots()
+  const { dataUpdatedAt } = useSpots({ sort: 'score' })
 
   if (online) return null
   const d = new Date(dataUpdatedAt || Date.now())

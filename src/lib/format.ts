@@ -20,13 +20,8 @@ export const frAuto = (n: number) => nfAuto.format(n)
 /** « 1,0–1,4 m » */
 export const waveRange = (min: number, max: number) => `${fr1(min)}–${fr1(max)} m`
 
-/** « 32 min » ou « 1 h 05 » */
-export function driveLabel(minutes: number) {
-  if (minutes < 60) return `${minutes} min`
-  const h = Math.floor(minutes / 60)
-  const m = String(minutes % 60).padStart(2, '0')
-  return `${h} h ${m}`
-}
+/** « 12 km » */
+export const kmLabel = (km: number) => `${fr0(km)} km`
 
 const dateFmt = new Intl.DateTimeFormat('fr-FR', {
   weekday: 'long',

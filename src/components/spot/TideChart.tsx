@@ -48,6 +48,18 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 export function TideChart({ tide }: { tide: TideInfo }) {
+  if (tide.negligible) {
+    return (
+      <Card className="flex flex-col gap-1">
+        <h2 className="text-base font-extrabold">Marée</h2>
+        <p className="text-[13px] leading-relaxed text-slate">
+          Marée quasi nulle ici (marnage inférieur à 40 cm) : l’horaire de la marée
+          n’influence pas les vagues en Méditerranée. Ce sont le vent et la houle qui
+          comptent.
+        </p>
+      </Card>
+    )
+  }
   const now = new Date()
   const nowMin = now.getHours() * 60 + now.getMinutes()
   const winStart = toX(toMinutes(tide.idealStart))

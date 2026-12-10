@@ -12,7 +12,7 @@ const filters: { value: Filter; label: string }[] = [
 ]
 
 export function SpotList() {
-  const { data: spots } = useSpots()
+  const { data: spots } = useSpots({ sort: 'score' })
   const [filter, setFilter] = useState<Filter>('all')
 
   const visible = spots?.filter((s) =>

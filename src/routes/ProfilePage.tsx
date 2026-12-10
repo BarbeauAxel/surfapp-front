@@ -118,8 +118,8 @@ export default function ProfilePage() {
               </Section>
               <Section title="Préférences">
                 <dl>
-                  <Row label="Zone">{user.preferences.homeArea}</Row>
-                  <Row label="Trajet maximum">{user.preferences.maxDriveMinutes} min</Row>
+                  <Row label="Zone">{user.preferences.homeRegionId}</Row>
+                  <Row label="Distance maximum">{user.preferences.maxDistanceKm} km</Row>
                   <Row label="Alertes de bonnes conditions">
                     <Switch
                       label="Alertes de bonnes conditions"
