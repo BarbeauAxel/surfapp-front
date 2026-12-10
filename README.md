@@ -1,4 +1,4 @@
-﻿# Houle
+# Houle
 
 Application web installable (PWA) de prévisions de surf, en français. Zone pilote : Vendée.
 
@@ -29,3 +29,8 @@ React + TypeScript (strict) · Vite · Tailwind CSS v4 · TanStack Router & Quer
 ## Documentation
 
 Spécification du produit : [`docs/SPEC.md`](docs/SPEC.md). Maquette visuelle : `docs/maquette/maquette.html`.
+
+## Vulnérabilités connues
+
+
+pm audit signale 4 alertes modérées (`minimatch`, `glob`) dans `workbox-build`, dépendance de `vite-plugin-pwa`. Elles n'affectent que le build, pas le code servi aux utilisateurs. Un `overrides` de `minimatch` vers la v11 corrige l'alerte mais casse la génération du précache (`glob@11` incompatible) ; il n'est donc pas appliqué. À revoir quand `workbox-build` mettra à jour `glob`.
