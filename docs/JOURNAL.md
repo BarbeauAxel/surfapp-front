@@ -32,3 +32,4 @@ _(aucun pour l'instant)_
 - `cada832` feat(spot): courbe de marée et fenêtre idéale
 - `d072c9a` feat(spot): planche idéale et bouton de session fixe
 - `c754119` feat(spot): mise en page PC en deux colonnes
+- `3b6a833` feat(planches): classement du jour (lignes dépliables)

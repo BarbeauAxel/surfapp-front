@@ -1,6 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { PageContainer } from '../components/layout/PageContainer'
+import { Quiver } from '../components/boards/Quiver'
 import { RankingCard } from '../components/boards/RankingCard'
+import { RentalTip } from '../components/boards/RentalTip'
 import { PlusIcon } from '../components/ui/icons'
 import { buttonClass } from '../components/ui/primitives'
 
@@ -18,6 +20,10 @@ export default function BoardsPage() {
       </div>
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5">
         <RankingCard />
+        <div className="flex flex-col gap-4">
+          <Quiver />
+          <RentalTip />
+        </div>
       </div>
     </PageContainer>
   )
