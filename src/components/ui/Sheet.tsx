@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 import { CloseIcon } from './icons'
 
@@ -22,11 +22,13 @@ export function Sheet({ open, onClose, title, variant = 'sheet', children }: She
   const titleId = useId()
   const openerRef = useRef<HTMLElement | null>(null)
   const popover = variant === 'popover'
+  const [shown, setShown] = useState(false)
 
   useEffect(() => {
     const dlg = ref.current
     if (!dlg) return
     if (!open) {
+      setShown(false)
       if (dlg.open) dlg.close()
       openerRef.current?.focus?.()
       return
@@ -34,8 +36,10 @@ export function Sheet({ open, onClose, title, variant = 'sheet', children }: She
     openerRef.current = document.activeElement as HTMLElement | null
     const nonModal = popover && isDesktop()
     if (!dlg.open) nonModal ? dlg.show() : dlg.showModal()
+    setShown(true)
 
     const handleClose = () => {
+      setShown(false)
       openerRef.current?.focus?.()
       onClose()
     }
@@ -88,7 +92,7 @@ export function Sheet({ open, onClose, title, variant = 'sheet', children }: She
         </button>
       </div>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-[calc(env(safe-area-inset-bottom)+20px)]">
-        {children}
+        {shown && children}
       </div>
     </dialog>
   )

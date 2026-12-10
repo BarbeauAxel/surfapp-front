@@ -109,3 +109,4 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `3b3de43` feat(ui): feuille modale Sheet, liste de régions et sélecteur de zone
 - `7f66c2c` feat(spots): zone de l'utilisateur, recherche, tri et liste groupée par région
 - `8b9d5f0` feat(ui): WheelPicker, sélecteur à roue vertical avec scroll-snap
+- `4abba71` feat(onboarding): roues de défilement, étape de zone et « Ta planche »
