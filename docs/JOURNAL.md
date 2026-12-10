@@ -35,3 +35,4 @@ _(aucun pour l'instant)_
 - `3b6a833` feat(planches): classement du jour (lignes dépliables)
 - `5a5eeea` feat(planches): quiver et conseil de location
 - `2b68e77` feat(planches): formulaire d'ajout (non branché)
+- `4b0302f` feat(progression): niveau, XP et série hebdomadaire
