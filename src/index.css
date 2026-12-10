@@ -67,3 +67,21 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Navigation persistante pendant les View Transitions (pas de fondu de la barre) */
+.vt-nav {
+  view-transition-name: app-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
