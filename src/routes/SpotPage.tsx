@@ -2,6 +2,7 @@ import { getRouteApi, Link } from '@tanstack/react-router'
 import { useSpot } from '../api/hooks'
 import { NotFoundError } from '../api/simulate'
 import { PageContainer } from '../components/layout/PageContainer'
+import { ConditionTiles } from '../components/spot/ConditionTiles'
 import { SpotHeader } from '../components/spot/SpotHeader'
 import { buttonClass, Skeleton } from '../components/ui/primitives'
 
@@ -46,6 +47,9 @@ export default function SpotPage() {
   return (
     <>
       <SpotHeader spot={spot} />
+      <PageContainer className="flex flex-col gap-4 py-4 pb-28 lg:pb-8">
+        <ConditionTiles spot={spot} />
+      </PageContainer>
     </>
   )
 }

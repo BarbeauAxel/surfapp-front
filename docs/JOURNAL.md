@@ -26,3 +26,4 @@ _(aucun pour l'instant)_
 - `bdc30a5` feat(spots): en-tête et carte meilleur choix
 - `0e1770a` feat(spots): liste des spots et filtres
 - `30eda07` feat(spots): mise en page PC en deux colonnes alignées
+- `31d9c90` feat(spot): en-tête, score et explication
