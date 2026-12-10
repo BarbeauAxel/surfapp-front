@@ -1,0 +1,19 @@
+﻿# Journal de développement
+
+> Récapitulatif final en tête (rempli à la fin). Ensuite : commits, décisions, problèmes.
+
+## Récapitulatif
+
+_À compléter en fin de session._
+
+## Décisions prises en autonomie
+
+- Captures de référence générées avec Playwright (Chromium) : `scripts/capture-reference.mjs` → `docs/captures/reference/`.
+- Script npm `check` ajouté (typecheck + lint + build) pour la vérification avant commit.
+
+## Problèmes rencontrés / Bloqué
+
+_(aucun pour l'instant)_
+
+## Commits
+
