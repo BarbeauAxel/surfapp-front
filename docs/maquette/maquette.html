@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houle — maquette V1 (export Figma)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#DCE3EA;font-family:'Manrope',system-ui,sans-serif;color:#0B1F33}
+.board{display:flex;gap:80px;padding:80px;align-items:flex-start;width:max-content}
+.screen{width:390px;height:844px;position:relative;overflow:hidden;background:#F2F5F8;border-radius:36px;flex-shrink:0}
+.white{background:#FFFFFF}
+.hdr{background:#0B1F33;color:#FFF;padding:52px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column}
+.g2{gap:2px}.g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g10{gap:10px}.g12{gap:12px}.g14{gap:14px}.g16{gap:16px}
+.muted{color:#5B6B7C}.dmuted{color:#A9BCD0}
+.kicker{font-size:11px;font-weight:800;letter-spacing:1px}
+.card{background:#FFF;border-radius:16px;padding:14px}
+.h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.h2{margin:0;font-size:16px;font-weight:800}
+.pill{border-radius:6px;padding:3px 8px;font-size:12px;font-weight:800}
+.good{background:#D9F2E6;color:#0E6B43}
+.ok{background:#FFF3C7;color:#6B4F00}
+.poor{background:#FDE8DD;color:#9A3A0E}
+.great{background:#D6E8FF;color:#0F4C9A}
+.tile{background:#F2F5F8;border-radius:10px;padding:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid #D3DCE5;background:#FFF;font-size:13px;font-weight:700;display:flex;align-items:center}
+.chip.on{background:#0B1F33;border-color:#0B1F33;color:#FFF}
+.spot{display:flex;align-items:center;gap:12px;background:#FFF;border-radius:14px;padding:12px 14px}
+.score{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.score.good{border-bottom:3px solid #1E9E63}.score.ok{border-bottom:3px solid #E0B21A}.score.poor{border-bottom:3px solid #E8743B}.score.great{border-bottom:3px solid #1667C4}
+.nav{position:absolute;left:0;right:0;bottom:0;height:84px;background:#FFF;border-top:1px solid #E3E9EF;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:16px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700;color:#5B6B7C}
+.tab.on{color:#1667C4;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:14px;background:#1667C4;color:#FFF;font-weight:800}
+.dark{background:#0B1F33;color:#FFF}
+.sel{border:1.5px solid #D3DCE5;border-radius:12px;background:#FFF;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;height:44px}
+.sel.on{border-color:#1667C4;background:#E3EEFA;color:#0F4C9A}
+.field{display:flex;align-items:center;justify-content:space-between;height:52px;border:1.5px solid #D3DCE5;border-radius:12px;padding:0 12px;font-size:18px;font-weight:800}
+.bar{border-radius:6px 6px 2px 2px;width:100%}
+.label{font-size:12px;font-weight:700;color:#5B6B7C}
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- ========== 1 · ONBOARDING ========== -->
+<div class="screen white" data-name="1 · Profil">
+  <div class="col g16" style="padding:52px 24px 0">
+    <div class="row g12">
+      <div style="width:44px;height:44px;border-radius:12px;background:#F2F5F8;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1F33" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+      <div class="grid4" style="flex:1;gap:6px"><div style="height:6px;border-radius:3px;background:#1667C4"></div><div style="height:6px;border-radius:3px;background:#1667C4"></div><div style="height:6px;border-radius:3px;background:#E3E9EF"></div><div style="height:6px;border-radius:3px;background:#E3E9EF"></div></div>
+    </div>
+    <div class="col g6">
+      <h1 class="h1" style="font-size:28px;line-height:1.15">Parle-nous un peu de toi</h1>
+      <div class="muted" style="font-size:14px;line-height:1.5">Ces infos servent à calculer le volume de planche qui te convient. Tu pourras les modifier à tout moment.</div>
+    </div>
+    <div class="grid3" style="gap:10px">
+      <div class="col g6"><div class="label">Âge</div><div class="field">28<span class="muted" style="font-size:13px;font-weight:500">ans</span></div></div>
+      <div class="col g6"><div class="label">Taille</div><div class="field">178<span class="muted" style="font-size:13px;font-weight:500">cm</span></div></div>
+      <div class="col g6"><div class="label">Poids</div><div class="field" style="border-color:#1667C4">74<span class="muted" style="font-size:13px;font-weight:500">kg</span></div></div>
+    </div>
+    <div class="col g8">
+      <div class="label">Tu surfes depuis</div>
+      <div class="grid4"><div class="sel">Jamais</div><div class="sel">&lt; 1 an</div><div class="sel on">1–3 ans</div><div class="sel">3 ans +</div></div>
+    </div>
+    <div class="col g8">
+      <div class="label">Ton niveau</div>
+      <div class="sel" style="justify-content:space-between;height:60px;padding:0 14px;border-radius:14px;text-align:left"><div class="col g2"><span style="font-size:15px">Débutant</span><span class="muted" style="font-size:12px;font-weight:500">Je mousse, je me lève dans la mousse</span></div><div style="width:20px;height:20px;border-radius:50%;border:2px solid #C3CED9"></div></div>
+      <div class="sel on" style="justify-content:space-between;height:60px;padding:0 14px;border-radius:14px;text-align:left;color:#0B1F33"><div class="col g2"><span style="font-size:15px">Intermédiaire</span><span class="muted" style="font-size:12px;font-weight:500">Je prends des vagues au pic, je fais des virages</span></div><div style="width:20px;height:20px;border-radius:50%;border:6px solid #1667C4;background:#FFF"></div></div>
+      <div class="sel" style="justify-content:space-between;height:60px;padding:0 14px;border-radius:14px;text-align:left"><div class="col g2"><span style="font-size:15px">Confirmé</span><span class="muted" style="font-size:12px;font-weight:500">Je surfe à l’aise jusqu’à 2 m</span></div><div style="width:20px;height:20px;border-radius:50%;border:2px solid #C3CED9"></div></div>
+      <div class="sel" style="justify-content:space-between;height:60px;padding:0 14px;border-radius:14px;text-align:left"><div class="col g2"><span style="font-size:15px">Expert</span><span class="muted" style="font-size:12px;font-weight:500">Gros jours, reefs, je gère tout</span></div><div style="width:20px;height:20px;border-radius:50%;border:2px solid #C3CED9"></div></div>
+    </div>
+  </div>
+  <div class="btn" style="position:absolute;left:24px;right:24px;bottom:28px;height:54px;font-size:16px">Continuer · Mes planches</div>
+</div>
+
+<!-- ========== 2 · ACCUEIL ========== -->
+<div class="screen" data-name="2 · Accueil">
+  <div class="hdr">
+    <div class="row between">
+      <div class="col g2"><div class="dmuted" style="font-size:13px;font-weight:600">Mardi 20 octobre · Vendée</div><div style="font-size:26px;font-weight:800;letter-spacing:-.5px">Salut [Prénom]</div></div>
+      <div class="row g6" style="background:#17344F;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>3 sem.</div>
+    </div>
+    <div class="col g12" style="background:#FFF;color:#0B1F33;border-radius:18px;padding:16px">
+      <div class="row between" style="align-items:flex-start">
+        <div class="col g2"><div class="kicker muted">MEILLEUR CHOIX POUR TOI</div><div style="font-size:20px;font-weight:800">Sauveterre</div><div class="muted" style="font-size:13px">Olonne-sur-Mer · 18 min</div></div>
+        <div class="col g4" style="align-items:flex-end"><div style="font-size:32px;font-weight:800;line-height:1">7,4</div><div class="pill good">Bon</div></div>
+      </div>
+      <div class="grid3">
+        <div class="tile col g2"><span class="muted" style="font-size:11px;font-weight:600">Vagues</span><span style="font-size:15px;font-weight:800">1,0–1,4 m</span></div>
+        <div class="tile col g2"><span class="muted" style="font-size:11px;font-weight:600">Vent</span><span style="font-size:15px;font-weight:800">E 12 km/h</span></div>
+        <div class="tile col g2"><span class="muted" style="font-size:11px;font-weight:600">Marée</span><span style="font-size:15px;font-weight:800">Montante</span></div>
+      </div>
+      <div class="row g10" style="border-top:1px solid #E3E9EF;padding-top:12px;font-size:13px"><svg width="34" height="14" viewBox="0 0 34 14" fill="none"><path d="M2 7c6-6 24-6 30 0-6 6-24 6-30 0z" stroke="#1667C4" stroke-width="2"/><path d="M6 7h22" stroke="#1667C4" stroke-width="1.5"/></svg><span><strong>Sors ta Mid-length 7'2</strong> · vagues molles, de la rame</span></div>
+    </div>
+  </div>
+  <div class="col g12" style="padding:16px 20px 0">
+    <div class="row between" style="align-items:baseline"><h2 class="h2" style="font-size:18px">Spots de Vendée</h2><span class="muted" style="font-size:13px">Maintenant</span></div>
+    <div class="row g8"><div class="chip on">Tous</div><div class="chip">Favoris</div><div class="chip">Débutant OK</div></div>
+  </div>
+  <div class="col g8" style="padding:12px 20px 0">
+    <div class="spot"><div class="score great">8,1</div><div class="col g2" style="flex:1"><span style="font-size:15px;font-weight:800">La Sauzaie</span><span class="muted" style="font-size:12px">Brétignolles · 1,4–1,8 m · offshore</span><span style="font-size:12px;font-weight:700;color:#9A3A0E">Au-dessus de ton niveau</span></div><span style="font-size:12px;font-weight:800;color:#0F4C9A">Très bon</span></div>
+    <div class="spot"><div class="score good">7,4</div><div class="col g2" style="flex:1"><span style="font-size:15px;font-weight:800">Sauveterre</span><span class="muted" style="font-size:12px">Olonne-sur-Mer · 1,0–1,4 m · offshore</span></div><span style="font-size:12px;font-weight:800;color:#0E6B43">Bon</span></div>
+    <div class="spot"><div class="score good">6,8</div><div class="col g2" style="flex:1"><span style="font-size:15px;font-weight:800">L'Aubraie</span><span class="muted" style="font-size:12px">Les Sables-d'Olonne · 1,2–1,6 m · offshore</span></div><span style="font-size:12px;font-weight:800;color:#0E6B43">Bon</span></div>
+    <div class="spot"><div class="score good">6,5</div><div class="col g2" style="flex:1"><span style="font-size:15px;font-weight:800">Les Dunes</span><span class="muted" style="font-size:12px">Brétignolles · 1,0–1,4 m · side</span></div><span style="font-size:12px;font-weight:800;color:#0E6B43">Bon</span></div>
+    <div class="spot"><div class="score ok">6,1</div><div class="col g2" style="flex:1"><span style="font-size:15px;font-weight:800">Tanchet</span><span class="muted" style="font-size:12px">Les Sables-d'Olonne · 0,8–1,2 m · side</span></div><span style="font-size:12px;font-weight:800;color:#6B4F00">Correct</span></div>
+    <div class="spot"><div class="score ok">5,8</div><div class="col g2" style="flex:1"><span style="font-size:15px;font-weight:800">Les Conches</span><span class="muted" style="font-size:12px">Longeville-sur-Mer · 0,8–1,0 m · side</span></div><span style="font-size:12px;font-weight:800;color:#6B4F00">Correct</span></div>
+  </div>
+  <div class="nav">
+    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 17c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 7c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/></svg>Spots</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c4 4 5 10 4 15-1 3-2 5-4 5s-3-2-4-5c-1-5 0-11 4-15z"/><path d="M12 6v12"/></svg>Planches</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4"/><path d="M7 5H4a3 3 0 0 0 3 4"/></svg>Progrès</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div>
+  </div>
+</div>
+
+<!-- ========== 3 · FICHE SPOT ========== -->
+<div class="screen" data-name="3 · Fiche spot">
+  <div class="hdr">
+    <div class="row between">
+      <div style="width:44px;height:44px;border-radius:12px;background:#17344F;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+      <div style="width:44px;height:44px;border-radius:12px;background:#17344F;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFB547" stroke="#FFB547" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></div>
+    </div>
+    <div class="row between" style="align-items:flex-end">
+      <div class="col g4"><h1 class="h1" style="font-size:28px">Sauveterre</h1><div class="dmuted" style="font-size:13px">Olonne-sur-Mer · Beach break · Tous niveaux</div></div>
+      <div class="col g4" style="align-items:flex-end"><div style="font-size:40px;font-weight:800;line-height:1">7,4</div><div class="pill good">Bon</div></div>
+    </div>
+    <div class="col g8" style="background:#17344F;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4">
+      <div class="kicker dmuted">POURQUOI CE SCORE</div>
+      <div class="row g8"><span style="color:#5FD39B;font-weight:800">+</span>Houle d'ouest bien orientée pour le spot</div>
+      <div class="row g8"><span style="color:#5FD39B;font-weight:800">+</span>Vent d'est léger, offshore jusqu'à 13 h</div>
+      <div class="row g8"><span style="color:#FFB547;font-weight:800">–</span>Vent qui tourne side-shore en fin d'après-midi</div>
+    </div>
+  </div>
+  <div class="col g16" style="padding:16px 20px">
+    <div class="grid2">
+      <div class="card col g4" style="padding:12px;border-radius:14px"><span class="muted" style="font-size:12px;font-weight:600">Vagues</span><span style="font-size:20px;font-weight:800">1,0–1,4 m</span><span class="muted" style="font-size:12px">Taille épaule à tête</span></div>
+      <div class="card col g4" style="padding:12px;border-radius:14px"><span class="muted" style="font-size:12px;font-weight:600">Houle</span><span style="font-size:20px;font-weight:800">1,6 m · 11 s</span><span class="muted" style="font-size:12px">→ Ouest (270°)</span></div>
+      <div class="card col g4" style="padding:12px;border-radius:14px"><span class="muted" style="font-size:12px;font-weight:600">Vent</span><span style="font-size:20px;font-weight:800">12 km/h</span><span style="font-size:12px;font-weight:700;color:#0E6B43">← Est · offshore</span></div>
+      <div class="card col g4" style="padding:12px;border-radius:14px"><span class="muted" style="font-size:12px;font-weight:600">Eau</span><span style="font-size:20px;font-weight:800">15 °C</span><span class="muted" style="font-size:12px">Combi 4/3 mm</span></div>
+    </div>
+    <div class="card col g12">
+      <div class="row between" style="align-items:baseline"><h2 class="h2">Prévisions</h2><span class="muted" style="font-size:12px">Hauteur des vagues (m)</span></div>
+      <div class="row g6">
+        <div class="sel on" style="flex:1;height:36px;border-radius:10px;border:none;background:#0B1F33;color:#FFF">Auj.</div><div class="sel" style="flex:1;height:36px;border-radius:10px;border:none;background:#F2F5F8">Mer.</div><div class="sel" style="flex:1;height:36px;border-radius:10px;border:none;background:#F2F5F8">Jeu.</div><div class="sel" style="flex:1;height:36px;border-radius:10px;border:none;background:#F2F5F8">Ven.</div><div class="sel" style="flex:1;height:36px;border-radius:10px;border:none;background:#F2F5F8">Sam.</div>
+      </div>
+      <div class="row g6" style="align-items:flex-end;height:120px;border-bottom:1px solid #E3E9EF">
+        <div class="col g4" style="flex:1;align-items:center"><span style="font-size:11px;font-weight:800">1</span><div class="bar" style="height:38px;background:#1E9E63"></div></div>
+        <div class="col g4" style="flex:1;align-items:center"><span style="font-size:11px;font-weight:800">1,2</span><div class="bar" style="height:46px;background:#1E9E63"></div></div>
+        <div class="col g4" style="flex:1;align-items:center"><span style="font-size:11px;font-weight:800">1,4</span><div class="bar" style="height:54px;background:#1E9E63"></div></div>
+        <div class="col g4" style="flex:1;align-items:center"><span style="font-size:11px;font-weight:800">1,3</span><div class="bar" style="height:50px;background:#E0B21A"></div></div>
+        <div class="col g4" style="flex:1;align-items:center"><span style="font-size:11px;font-weight:800">1,1</span><div class="bar" style="height:42px;background:#E0B21A"></div></div>
+        <div class="col g4" style="flex:1;align-items:center"><span style="font-size:11px;font-weight:800">0,9</span><div class="bar" style="height:35px;background:#E8743B"></div></div>
+      </div>
+      <div class="row g6 muted" style="font-size:11px;font-weight:600"><span style="flex:1;text-align:center">6h</span><span style="flex:1;text-align:center">9h</span><span style="flex:1;text-align:center">12h</span><span style="flex:1;text-align:center">15h</span><span style="flex:1;text-align:center">18h</span><span style="flex:1;text-align:center">21h</span></div>
+    </div>
+    <div class="card col g10">
+      <div class="row between" style="align-items:baseline"><h2 class="h2">Marée</h2><span style="font-size:12px;font-weight:700;color:#0E6B43">Idéale : mi-marée montante</span></div>
+      <svg width="322" height="64" viewBox="0 0 320 64"><rect x="120" y="0" width="90" height="64" fill="#E7F4EE"/><path d="M0 50 C40 50 50 10 100 10 S160 54 210 54 S280 12 320 12" fill="none" stroke="#1667C4" stroke-width="2.5"/><line x1="150" y1="0" x2="150" y2="64" stroke="#0B1F33" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+      <div class="grid3" style="font-size:12px"><div class="col g2"><span class="muted">Basse mer</span><strong>08:12 · 1,1 m</strong></div><div class="col g2"><span class="muted">Pleine mer</span><strong>14:26 · 5,4 m</strong></div><div class="col g2"><span class="muted">Coefficient</span><strong>78</strong></div></div>
+    </div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:88px;background:#FFF;border-top:1px solid #E3E9EF;padding:12px 20px 20px"><div class="btn" style="height:52px;font-size:15px">Enregistrer une session · +40 XP</div></div>
+</div>
+
+<!-- ========== 4 · MES PLANCHES ========== -->
+<div class="screen" data-name="4 · Mes planches">
+  <div class="row between" style="padding:52px 20px 8px"><h1 class="h1">Mes planches</h1><div class="row g6 dark" style="height:40px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:800">+ Ajouter</div></div>
+  <div class="col g16" style="padding:8px 20px 16px">
+    <div class="col g12 dark" style="border-radius:18px;padding:16px">
+      <div class="row between"><div class="col g2"><div class="kicker dmuted">AUJOURD'HUI · 10H–13H</div><div style="font-size:17px;font-weight:800">Sauveterre · 1,0–1,4 m · 11 s</div></div><span style="font-size:13px;font-weight:700;color:#8EC5FF">Changer</span></div>
+      <div class="col g8" style="background:#17344F;border:1px solid #3E6A93;border-radius:12px;padding:10px 12px">
+        <div class="row between" style="font-size:15px;font-weight:800"><span>1. Mid-length 7'2</span><span>92 %</span></div>
+        <div style="height:6px;border-radius:3px;background:#2A4A68"><div style="width:92%;height:6px;border-radius:3px;background:#5FD39B"></div></div>
+        <div style="font-size:13px;line-height:1.45;color:#C9D6E3">Vagues molles à mi-taille : son volume (48 L) te fait partir tôt sur la vague et garder de la vitesse dans les sections plates.</div>
+      </div>
+      <div class="col g8" style="padding:10px 12px">
+        <div class="row between" style="font-size:15px;font-weight:800"><span>2. Fish 5'10</span><span>71 %</span></div>
+        <div style="height:6px;border-radius:3px;background:#2A4A68"><div style="width:71%;height:6px;border-radius:3px;background:#8EC5FF"></div></div>
+      </div>
+      <div class="col g8" style="padding:10px 12px">
+        <div class="row between" style="font-size:15px;font-weight:800"><span>3. Shortboard 6'0</span><span>48 %</span></div>
+        <div style="height:6px;border-radius:3px;background:#2A4A68"><div style="width:48%;height:6px;border-radius:3px;background:#FFB547"></div></div>
+      </div>
+    </div>
+    <div class="col g8">
+      <h2 class="h2">Mon quiver · 3 planches</h2>
+      <div class="card row g14"><svg width="28" height="72" viewBox="0 0 28 72" fill="none"><path d="M14 2C22 14 24 30 23 48c-1 12-4 20-9 22-5-2-8-10-9-22C4 30 6 14 14 2z" fill="#E3EEFA" stroke="#1667C4" stroke-width="2"/><path d="M14 8v56" stroke="#1667C4"/></svg><div class="col g6" style="flex:1"><div class="row between"><span style="font-size:16px;font-weight:800">Mid-length 7'2</span><span class="muted" style="font-size:12px;font-weight:700">Mid-length</span></div><div class="grid3" style="gap:6px"><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">VOLUME</span><span style="font-size:13px;font-weight:800">48 L</span></div><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">DIMENSIONS</span><span style="font-size:13px;font-weight:800">21 ¾ × 2 ¾</span></div><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">AILERONS</span><span style="font-size:13px;font-weight:800">2+1</span></div></div></div></div>
+      <div class="card row g14"><svg width="28" height="72" viewBox="0 0 28 72" fill="none"><path d="M14 8C22 18 24 32 23 50c0 8-2 14-4 16l-5-6-5 6c-2-2-4-8-4-16C4 32 6 18 14 8z" fill="#E3EEFA" stroke="#1667C4" stroke-width="2"/><path d="M14 12v48" stroke="#1667C4"/></svg><div class="col g6" style="flex:1"><div class="row between"><span style="font-size:16px;font-weight:800">Fish 5'10</span><span class="muted" style="font-size:12px;font-weight:700">Fish</span></div><div class="grid3" style="gap:6px"><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">VOLUME</span><span style="font-size:13px;font-weight:800">34 L</span></div><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">DIMENSIONS</span><span style="font-size:13px;font-weight:800">21 × 2 ½</span></div><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">AILERONS</span><span style="font-size:13px;font-weight:800">Twin</span></div></div></div></div>
+      <div class="card row g14"><svg width="28" height="72" viewBox="0 0 28 72" fill="none"><path d="M14 2C20 16 21 32 20 48c-1 10-3 18-6 20-3-2-5-10-6-20C7 32 8 16 14 2z" fill="#E3EEFA" stroke="#1667C4" stroke-width="2"/><path d="M14 8v56" stroke="#1667C4"/></svg><div class="col g6" style="flex:1"><div class="row between"><span style="font-size:16px;font-weight:800">Shortboard 6'0</span><span class="muted" style="font-size:12px;font-weight:700">Shortboard</span></div><div class="grid3" style="gap:6px"><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">VOLUME</span><span style="font-size:13px;font-weight:800">29 L</span></div><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">DIMENSIONS</span><span style="font-size:13px;font-weight:800">19 ¼ × 2 ⅜</span></div><div class="tile col" style="padding:6px;border-radius:8px"><span class="muted" style="font-size:10px;font-weight:700">AILERONS</span><span style="font-size:13px;font-weight:800">Thruster</span></div></div></div></div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 17c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 7c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/></svg>Spots</div>
+    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c4 4 5 10 4 15-1 3-2 5-4 5s-3-2-4-5c-1-5 0-11 4-15z"/><path d="M12 6v12"/></svg>Planches</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4"/><path d="M7 5H4a3 3 0 0 0 3 4"/></svg>Progrès</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div>
+  </div>
+</div>
+
+<!-- ========== 5 · PROGRESSION ========== -->
+<div class="screen" data-name="5 · Progression">
+  <div class="hdr">
+    <h1 class="h1">Progression</h1>
+    <div class="row g16">
+      <div class="col" style="width:76px;height:76px;border-radius:50%;background:#17344F;border:4px solid #5FD39B;align-items:center;justify-content:center;flex-shrink:0"><span class="dmuted" style="font-size:10px;font-weight:800;letter-spacing:1px">NIV.</span><span style="font-size:26px;font-weight:800;line-height:1">7</span></div>
+      <div class="col g6" style="flex:1"><span style="font-size:18px;font-weight:800">Glisseur confirmé</span><div style="height:10px;border-radius:5px;background:#2A4A68"><div style="width:83%;height:10px;border-radius:5px;background:#5FD39B"></div></div><span class="dmuted" style="font-size:12px;font-weight:600">1 240 / 1 500 XP · niveau 8 dans 260 XP</span></div>
+    </div>
+  </div>
+  <div class="col g16" style="padding:16px 20px">
+    <div class="card col g12">
+      <div class="row between"><div class="row g8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C26A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><h2 class="h2">Série : 3 semaines</h2></div><span class="muted" style="font-size:12px;font-weight:600">Record : 7</span></div>
+      <div class="row between">
+        <div class="col g4" style="align-items:center"><div class="sel" style="width:36px;height:36px;border:none;border-radius:10px;background:#FFB547;color:#3D2300">✓</div><span class="muted" style="font-size:11px;font-weight:600">S38</span></div>
+        <div class="col g4" style="align-items:center"><div class="sel" style="width:36px;height:36px;border:none;border-radius:10px;background:#D6E8FF;color:#0F4C9A">❄</div><span class="muted" style="font-size:11px;font-weight:600">S39</span></div>
+        <div class="col g4" style="align-items:center"><div class="sel" style="width:36px;height:36px;border:none;border-radius:10px;background:#FFB547;color:#3D2300">✓</div><span class="muted" style="font-size:11px;font-weight:600">S40</span></div>
+        <div class="col g4" style="align-items:center"><div class="sel" style="width:36px;height:36px;border:none;border-radius:10px;background:#FFB547;color:#3D2300">✓</div><span class="muted" style="font-size:11px;font-weight:600">S41</span></div>
+        <div class="col g4" style="align-items:center"><div class="sel" style="width:36px;height:36px;border:none;border-radius:10px;background:#FFB547;color:#3D2300">✓</div><span class="muted" style="font-size:11px;font-weight:600">S42</span></div>
+        <div class="col g4" style="align-items:center"><div class="sel" style="width:36px;height:36px;border-radius:10px;border:2px dashed #C3CED9;color:#5B6B7C">?</div><span class="muted" style="font-size:11px;font-weight:600">S43</span></div>
+      </div>
+      <div class="muted" style="font-size:12px;line-height:1.45">Une session par semaine suffit. Pas de mer adaptée ? Ta série est gelée, pas perdue.</div>
+    </div>
+    <div class="card col g10">
+      <div class="row between" style="align-items:baseline"><h2 class="h2">Quêtes de la semaine</h2><span class="muted" style="font-size:12px">Reste 4 j</span></div>
+      <div class="row g12" style="border:1px solid #E3E9EF;border-radius:12px;padding:8px 10px;min-height:52px"><div style="width:24px;height:24px;border-radius:7px;background:#1E9E63;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div class="col g2" style="flex:1"><span style="font-size:14px;font-weight:700">Surfer à marée montante</span><span class="muted" style="font-size:12px">Sur un spot adapté à ton niveau</span></div><span style="font-size:13px;font-weight:800;color:#1667C4">+60</span></div>
+      <div class="row g12" style="border:1px solid #E3E9EF;border-radius:12px;padding:8px 10px;min-height:52px"><div style="width:24px;height:24px;border-radius:7px;border:2px solid #C3CED9"></div><div class="col g2" style="flex:1"><span style="font-size:14px;font-weight:700">Tester une autre planche</span><span class="muted" style="font-size:12px">Note ton ressenti après la session</span></div><span style="font-size:13px;font-weight:800;color:#1667C4">+40</span></div>
+      <div class="row g12" style="border:1px solid #E3E9EF;border-radius:12px;padding:8px 10px;min-height:52px"><div style="width:24px;height:24px;border-radius:7px;border:2px solid #C3CED9"></div><div class="col g2" style="flex:1"><span style="font-size:14px;font-weight:700">Lire la leçon « vent offshore »</span><span class="muted" style="font-size:12px">2 minutes, sans sortir de chez toi</span></div><span style="font-size:13px;font-weight:800;color:#1667C4">+30</span></div>
+    </div>
+    <div class="row g14 dark" style="border-radius:16px;padding:14px">
+      <div style="width:48px;height:48px;border-radius:12px;background:#17344F;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8EC5FF" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 17c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/></svg></div>
+      <div class="col g2" style="flex:1"><span class="kicker dmuted">LEÇON DU JOUR · 2 MIN</span><span style="font-size:15px;font-weight:800">Pourquoi la période de houle compte</span></div>
+      <div style="height:40px;padding:0 14px;border-radius:10px;background:#5FD39B;color:#0B1F33;font-size:13px;font-weight:800;display:flex;align-items:center">Go</div>
+    </div>
+  </div>
+  <div class="nav">
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 17c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/><path d="M2 7c3-3 5-3 8 0s5 3 8 0 3-1 4 0"/></svg>Spots</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2c4 4 5 10 4 15-1 3-2 5-4 5s-3-2-4-5c-1-5 0-11 4-15z"/><path d="M12 6v12"/></svg>Planches</div>
+    <div class="tab on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3a3 3 0 0 1-3 4"/><path d="M7 5H4a3 3 0 0 0 3 4"/></svg>Progrès</div>
+    <div class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Profil</div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
