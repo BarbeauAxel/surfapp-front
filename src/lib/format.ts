@@ -2,7 +2,10 @@ const nf1 = new Intl.NumberFormat('fr-FR', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 })
-const nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
+const nf0 = new Intl.NumberFormat('fr-FR', {
+  maximumFractionDigits: 0,
+  useGrouping: 'always',
+})
 const nfAuto = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 
 /** 1.4 → « 1,4 » (une décimale fixe) */

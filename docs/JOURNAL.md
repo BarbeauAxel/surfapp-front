@@ -34,3 +34,4 @@ _(aucun pour l'instant)_
 - `c754119` feat(spot): mise en page PC en deux colonnes
 - `3b6a833` feat(planches): classement du jour (lignes dépliables)
 - `5a5eeea` feat(planches): quiver et conseil de location
+- `2b68e77` feat(planches): formulaire d'ajout (non branché)
