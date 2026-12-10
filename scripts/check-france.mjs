@@ -25,12 +25,7 @@ for (const [w, h] of [
     .click()
   await p.waitForTimeout(400)
   await p.screenshot({ path: `docs/captures/accueil/france-selecteur-${w}.png` })
-  await p
-    .getByLabel('Toute la France')
-    .check({ force: true })
-    .catch(async () => {
-      await p.getByText('Toute la France').first().click()
-    })
+  await p.getByLabel('Toute la France').click({ force: true })
   await p.waitForTimeout(900)
   console.log(
     w,

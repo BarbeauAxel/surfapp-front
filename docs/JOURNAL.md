@@ -111,3 +111,40 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `8b9d5f0` feat(ui): WheelPicker, sélecteur à roue vertical avec scroll-snap
 - `4abba71` feat(onboarding): roues de défilement, étape de zone et « Ta planche »
 - `a8141cc` feat(profil): édition des mesures par roue et de la zone habituelle
+- `6a10fc3` feat(planches): planche principale (badge, ordre, action et case à cocher)
+
+## Évolutions « France entière », roues de défilement, planche principale
+
+### Décisions
+- **Un seul commit « données »** (types + mocks + hooks) au lieu de trois : tant que les trois ne vont pas ensemble, le typecheck/build casse.
+- **Zone et région affichée** : état d'interface non persisté (`src/lib/zoneStore.ts`). `homeRegionId` vient de `user.preferences`, surchargé localement par l'onboarding ou le profil. La région affichée sur Spots suit la zone tant qu'on ne choisit pas autre chose.
+- **Distance** : en km à vol d'oiseau depuis la ville pivot de la zone de l'utilisateur (calculée dans le « serveur » mock, jamais dans les composants).
+- **Meilleur choix** : calculé côté mock « serveur » parmi les spots non « au-dessus du niveau » à moins de `maxDistanceKm` (100 km) de la zone ; le front l'affiche seulement.
+- **Filtres Favoris / Débutant OK** restent côté client ; recherche, région et tri sont des paramètres du serveur.
+- **Groupement par région** uniquement en « Toute la France » sans recherche ; en-têtes collants.
+- **Performance** : `content-visibility:auto` sur les lignes, pas de virtualisation. Test avec 528 lignes : mise en page forcée 4 ms, 122 images en 2 s de défilement, 0 image longue (`scripts/check-perf-list.mjs`).
+- **WheelPicker** : scroll-snap natif, valeur lue en fin de défilement (`scrollend`, repli par minuteur), ligne active marquée par attribut DOM (aucun rendu React pendant le défilement). Les valeurs croissent vers le bas ; ↑ augmente la valeur (convention APG des spinbuttons). Glisser à la souris géré par événements pointeur ; le clic retrouve la ligne par sa position (le pointeur capturé cible le conteneur).
+- **Sheet** : le contenu n'est monté qu'une fois la boîte affichée, pour que les roues puissent se positionner (un `<dialog>` fermé est en `display:none`).
+- **Onboarding** : 5 étapes (zone ajoutée en 4). « Utiliser ma position » est un faux appel (`useLocateRegion`, position fixe près de Nantes). « Je n'ai pas encore de planche » mène à `/planches#location` (conseil location).
+- **Planche principale** : choix local dans le quiver (non persisté) ; la case du formulaire d'ajout n'est pas branchée.
+- Lien « Open-Meteo » du profil : zone tactile portée à 44 px (vérifiée par `check-a11y.mjs`).
+
+### Vérifications
+`typecheck`, `lint`, `build` verts à chaque commit ; `check-wheel.mjs` (clavier, molette, glisser, clic, aria), `check-profile.mjs`, `check-boards.mjs`, `check-france.mjs`, `check-a11y.mjs` OK ; captures 360/390/768/1440 sans défilement horizontal (accueil, onboarding, profil, planches, nouvelle planche).
+
+### Récapitulatif des changements de contrat
+**Types**
+- Nouveau `Region { id, name, facade: 'manche' | 'atlantique' | 'mediterranee', latitude, longitude, spotCount }`.
+- `SpotSummary` : + `regionId`, `latitude`, `longitude`, `distanceKm` (remplace `driveMinutes`).
+- `Board` : + `isMain: boolean` (une seule `true` par utilisateur).
+- `TideInfo` : + `negligible: boolean` (Méditerranée).
+- `UserPreferences` : `homeRegionId`, `maxDistanceKm`, `notifications`.
+- Nouveaux `SpotSort = 'score' | 'distance'` et `SpotsQuery { regionId?, query?, sort }`.
+
+**Endpoints déduits**
+- `GET /api/regions` → `Region[]`.
+- `GET /api/spots?regionId=&query=&sort=score|distance` → `SpotSummary[]` (`distanceKm` calculée depuis la zone de l'utilisateur ; recherche insensible à la casse et aux accents sur le nom du spot et de la commune ; sans `regionId` = toute la France).
+- `GET /api/regions/nearest?lat=&lon=` → `Region` (« Utiliser ma position »).
+- `GET /api/spots/best-choice` : calculé dans la zone de l'utilisateur, à moins de `maxDistanceKm`.
+- `GET /api/boards` : renvoie `isMain` ; à prévoir : `PATCH /api/boards/{id}` `{ isMain: true }` (le serveur retire l'ancienne principale) et `isMain` dans `POST /api/boards`.
+- `PATCH /api/me` : âge, taille, poids, `preferences.homeRegionId`.

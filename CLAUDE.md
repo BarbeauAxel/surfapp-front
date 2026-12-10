@@ -2,7 +2,7 @@
 
 ## Produit
 
-« Houle » (nom provisoire) : PWA de prévisions de surf en français, mobile et PC, zone pilote Vendée. Phase actuelle : **front seul, maquette fonctionnelle** (données fictives, aucune logique métier, aucun appel API). Le back ASP.NET Core sera conçu ensuite à partir des types du front.
+« Houle » (nom provisoire) : PWA de prévisions de surf en français, mobile et PC, couverture : toutes les côtes françaises (8 régions dans la maquette). Phase actuelle : **front seul, maquette fonctionnelle** (données fictives, aucune logique métier, aucun appel API). Le back ASP.NET Core sera conçu ensuite à partir des types du front.
 
 Références : `docs/SPEC.md` (produit) et `docs/maquette/maquette.html` (visuel, source de vérité). Types et données de référence dans `docs/reference/`. Le code de la maquette HTML n'est pas à copier : on reconstruit en composants React + Tailwind.
 

@@ -1,6 +1,6 @@
 # Houle — Spécification du front (maquette fonctionnelle)
 
-> Application PWA de prévisions de surf, zone pilote Vendée.
+> Application PWA de prévisions de surf, couverture France entière.
 > Ce front est d'abord une **maquette fonctionnelle** : vrais écrans, vraie navigation, **données fictives**, **aucune logique métier ni appel API**. Le back (ASP.NET Core) sera conçu ensuite à partir des types définis ici.
 
 ## 1. Fichiers de référence
@@ -9,7 +9,7 @@
 |---|---|
 | `docs/maquette/maquette.html` | Les 5 écrans de référence côte à côte (HTML statique, 390 × 844). À ouvrir dans un navigateur. **C'est la source de vérité visuelle.** |
 | `docs/reference/types.ts` | Types TypeScript des données attendues par le front, futur contrat de l'API. |
-| `docs/reference/mock.ts` | Données fictives : 10 spots de Vendée, 3 planches, quêtes, badges. |
+| `docs/reference/mock.ts` | Données fictives : 44 spots répartis sur 8 régions (dont 10 en Vendée), 3 planches, quêtes, badges. |
 
 La maquette HTML est une **référence visuelle** : son code (classes CSS maison, SVG inline) ne doit pas être copié tel quel. Les écrans doivent être reconstruits proprement en composants React + Tailwind.
 
@@ -17,13 +17,13 @@ La maquette HTML est une **référence visuelle** : son code (classes CSS maison
 
 | Route | Écran | Contenu principal |
 |---|---|---|
-| `/bienvenue` | Onboarding (1er lancement) | 4 étapes avec barre de progression : 1. bienvenue, 2. âge / taille / poids, 3. « Tu surfes depuis » + niveau (Débutant, Intermédiaire, Confirmé, Expert), 4. première planche, ou « je n'en ai pas ». Pas de barre de navigation. |
-| `/` | Spots (accueil) | En-tête bleu nuit avec salutation, badge de série, carte « Meilleur choix pour toi » (score, vagues, vent, marée, planche conseillée). Puis filtres (Tous, Favoris, Débutant OK) et liste des spots triés par score. Mention « Au-dessus de ton niveau » si nécessaire. |
+| `/bienvenue` | Onboarding (1er lancement) | 5 étapes avec barre de progression : 1. bienvenue, 2. âge / taille / poids par **roues de défilement** (âge 8–90, défaut 25 ; taille 120–215 cm, défaut 175 ; poids 30–150 kg, défaut 70), 3. « Tu surfes depuis » + niveau (Débutant, Intermédiaire, Confirmé, Expert), 4. « Où surfes-tu le plus souvent ? » (choix d'une région, ou « Utiliser ma position » qui sélectionne la région la plus proche d'une position fictive), 5. « Ta planche » (celle avec laquelle on surfe le plus souvent ; les autres s'ajoutent ensuite depuis l'onglet Planches), ou « Je n'ai pas encore de planche » qui mène au conseil location. Pas de barre de navigation. |
+| `/` | Spots (accueil) | En-tête bleu nuit avec salutation et **sélecteur de région** (zone habituelle de l'utilisateur par défaut, option « Toute la France » ; feuille modale sur mobile, menu déroulant sur PC), badge de série, carte « Meilleur choix pour toi » (choisi dans la zone de l'utilisateur, à distance raisonnable). Puis recherche (nom du spot ou de la commune), filtres (Tous, Favoris, Débutant OK), tri « Meilleur score » / « Plus proches » et liste des spots (région et distance en km affichées : « Les Sables-d'Olonne · 12 km »). En mode « Toute la France », la liste est groupée par région avec en-têtes collants. Liste pensée pour 500 spots (`content-visibility: auto`). État vide si la recherche ne donne rien. Mention « Au-dessus de ton niveau » si nécessaire. |
 | `/spots/$spotId` | Fiche spot | Retour, favori, nom, type de vague, score + libellé. Bloc « Pourquoi ce score » (+ et –). Tuiles Vagues, Houle, Vent, Eau. Graphique en barres des prévisions par jour (onglets jours). Courbe de marée avec fenêtre idéale. Carte « Ta planche idéale ici ». Bouton fixe « Enregistrer une session · +40 XP ». |
-| `/planches` | Mes planches | Classement des planches pour les conditions du jour (% d'adéquation, explication dépliable), liste du quiver (type, volume, dimensions, ailerons), conseil location « Pas encore de planche ? », bouton Ajouter. |
-| `/planches/nouvelle` | Ajouter une planche | Formulaire : type, longueur, volume, dimensions, ailerons. Non branché, simple retour à la liste. |
+| `/planches` | Mes planches | Classement des planches pour les conditions du jour (% d'adéquation, explication dépliable), liste du quiver (type, volume, dimensions, ailerons ; la planche **principale** en premier avec le badge « Principale », action « Définir comme principale » sur les autres), conseil location « Pas encore de planche ? », bouton « Ajouter une planche ». |
+| `/planches/nouvelle` | Ajouter une planche | Formulaire : type, longueur, volume, dimensions, ailerons, case « Définir comme planche principale ». Non branché, simple retour à la liste. |
 | `/progression` | Progression | Niveau + barre d'XP, série **hebdomadaire** (semaines faites, gelées ❄, en attente), quêtes de la semaine cochables, leçon du jour, grille de badges. |
-| `/profil` | Profil | Infos physiques, niveau, préférences, lien « Refaire l'onboarding », mention des sources de données (Open-Meteo, CC BY 4.0). |
+| `/profil` | Profil | Infos physiques (âge, taille, poids éditables dans une feuille avec roue), niveau, préférences (zone habituelle éditable), lien « Refaire l'onboarding », mention des sources de données (Open-Meteo, CC BY 4.0). |
 
 ## 3. Navigation et responsive
 
@@ -78,8 +78,9 @@ Rayons : 10–12 px pour les petites tuiles, 14–18 px pour les cartes, pilule 
 
 - Les types de `docs/reference/types.ts` vont dans `src/types/`.
 - Les données fictives de `docs/reference/mock.ts` vont dans `src/mocks/`.
-- Les composants **ne lisent jamais les mocks directement** : ils passent par des hooks (`useSpots()`, `useSpot(id)`, `useBoards()`, `useBoardRanking()`, `useProgress()`…) dans `src/api/`. Ces hooks utilisent TanStack Query avec une `queryFn` qui renvoie les mocks après un court délai simulé. Le jour où le back existe, seule la `queryFn` change.
+- Les composants **ne lisent jamais les mocks directement** : ils passent par des hooks (`useRegions()`, `useSpots({ regionId?, query?, sort })`, `useSpot(id)`, `useBoards()`, `useBoardRanking()`, `useProgress()`…) dans `src/api/`. Ces hooks utilisent TanStack Query avec une `queryFn` qui renvoie les mocks après un court délai simulé. Le jour où le back existe, seule la `queryFn` change.
 - L'état d'interface local (filtre actif, jour sélectionné, quête cochée, étape d'onboarding) est autorisé. Il n'est pas persisté.
+- Couverture : types `Region` (façade manche / atlantique / méditerranée), `SpotSummary.regionId/latitude/longitude/distanceKm` (distance en km depuis la zone habituelle, fournie par le serveur), `Board.isMain` (une seule principale). La recherche, le filtre de région et le tri sont des paramètres de `GET /api/spots`.
 - Aucun calcul de score ou de recommandation dans le front : ces valeurs arrivent déjà calculées dans les données.
 
 ## 7. Hors périmètre de cette phase

@@ -1,6 +1,6 @@
 # Houle
 
-Application web installable (PWA) de prévisions de surf, en français. Zone pilote : Vendée.
+Application web installable (PWA) de prévisions de surf, en français. Couverture : toutes les côtes françaises.
 
 Cette phase est une **maquette fonctionnelle** : vrais écrans et vraie navigation, données fictives, aucun appel API. Le back ASP.NET Core sera conçu ensuite à partir des types du front.
 

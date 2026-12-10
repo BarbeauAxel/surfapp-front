@@ -251,7 +251,7 @@ export default function ProfilePage() {
                     href="https://open-meteo.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-sea underline"
+                    className="-my-3.5 inline-block py-3.5 font-bold text-sea underline"
                   >
                     Open-Meteo
                   </a>{' '}

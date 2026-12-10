@@ -14,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'Houle',
         short_name: 'Houle',
-        description: 'Prévisions de surf en Vendée',
+        description: 'Prévisions de surf sur toutes les côtes françaises',
         lang: 'fr',
         start_url: '/',
         scope: '/',
