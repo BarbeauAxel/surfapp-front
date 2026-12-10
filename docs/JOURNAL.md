@@ -104,3 +104,4 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `6e0e50a` docs: journal et récapitulatif
 - `b568c57` fix(pwa): mise à jour proposée au lieu d'un rechargement forcé
 - `4e4b482` chore(deps): retrait de motion
+- `cf7a8f5` chore(deploy): configuration Cloudflare Pages
