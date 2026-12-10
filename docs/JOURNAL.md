@@ -101,3 +101,4 @@ La version de Lighthouse n'a plus de catégorie « PWA » : installabilité vér
 - `56b0890` chore: audit Lighthouse mobile, robots.txt et police non bloquante
 - `f5dee82` feat(pwa): bandeau hors ligne et états vides
 - `c2df0eb` feat(pwa): rechargement automatique après mise à jour du service worker
+- `6e0e50a` docs: journal et récapitulatif
